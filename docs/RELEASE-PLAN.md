@@ -31,6 +31,8 @@ flowchart LR
 
 ## Checkpoint
 
+- Working branch: `release-readiness`. The original twelve standalone bundles remain intact; the gallery defers off-screen bundles.
+- The media-free packaging candidate includes two companions only; phase 8 is not complete for the original embedded-media bundle set.
 - Original baseline: `c9834bf`. Existing Pages builds and deploys through GitHub Actions.
 - Publish only after consumer checks and provenance checks. The npm owner retains final approval. Do not publish demo media just because the repository source code is MIT.
 - Keep the release notes and this checklist consistent with confirmed results. No release channel counts as verified until its artifact can be fetched or installed.

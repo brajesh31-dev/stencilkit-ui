@@ -30,6 +30,8 @@ jobs:
           npm run build
           npm run check
           git diff --exit-code -- .
+      - name: Pack and inspect the media-free release candidates
+        run: npm run pack:verify
       - name: Install pinned Chromium
         run: npx --no-install playwright-core install --with-deps chromium
       - name: Exercise the gallery and component demos

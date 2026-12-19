@@ -230,6 +230,42 @@
         }
       ],
       "docs": "Load ./stencilkit-ui/theme.js as a classic script. Insert <stencilkit-ui-theme></stencilkit-ui-theme> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. True means night. Set the surrounding theme in your change listener."
+    },
+    {
+      "name": "on-air",
+      "type": "registry:file",
+      "title": "On Air",
+      "description": "Switch the studio broadcast lamp on or off. A visible status label follows the mechanical lamp.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "on-air",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "on-air/on-air.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/on-air.js"
+        }
+      ]
+    },
+    {
+      "name": "cue-light",
+      "type": "registry:file",
+      "title": "Cue Light",
+      "description": "Signal Standby, Ready or Go to the studio. The cue changes with native radio-button keyboard controls.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "cue-light",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "cue-light/cue-light.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/cue-light.js"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,21 @@
+name: Bug report
+description: Report an issue with a control, build, or demo.
+title: "[Bug]: "
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Control and version
+      placeholder: Cue Light, Git tag or commit
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, and what happened?
+      description: Include browser, input method, expected result, and an optional minimal reproduction.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Don't include keys, passwords, private recordings, or security vulnerability details. See SECURITY.md for private reporting.

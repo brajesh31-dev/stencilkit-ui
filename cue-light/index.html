@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Cue Light · StencilKit UI</title>
+  <meta name="description" content="A three-position talkback panel: standby, ready, and go.">
+  <style>
+    :root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; color: #231b16; background: #f7f0df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid #007661; outline-offset: 3px; }
+    header, main { width: min(100% - 2rem, 56rem); margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-block: 1.15rem; gap: .75rem; flex-wrap: wrap; }
+    header, .kicker { font: 750 .75rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .07em; }
+    main { padding-block: 1rem 3.5rem; }
+    .kicker { color: #81392b; margin-block-end: .25rem; }
+    h1 { margin-block: 0; font-size: clamp(2.5rem, 10vw, 4.5rem); line-height: 1; }
+    .stage { display: grid; place-items: center; margin-block-start: 1.25rem; padding: clamp(.6rem, 6%, 3rem); min-height: 17rem; border: 1px solid #b9aa95; border-radius: .8rem; background: radial-gradient(#776a5650 .7px, transparent .7px) 0 0 / .65rem .65rem, #e8dbc4; }
+    stencilkit-ui-cue-light { justify-self: center; }
+    .embed header, .embed .intro { display: none; }
+    .embed main { width: 100%; padding: 0; }
+    .embed .stage { margin: 0; min-height: 100vh; border: 0; border-radius: 0; }
+  </style>
+  <script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.className = 'embed';</script>
+  <script defer src="./cue-light.js"></script>
+</head>
+<body>
+  <header><a href="../gallery/">← StencilKit UI</a><a href="README.md">Integration notes ↗</a></header>
+  <main>
+    <div class="intro"><p class="kicker">DEAD AIR FM / CONTROL ROOM</p><h1>Cue Light</h1><p>A three-position talkback panel: standby, ready, and go.</p></div>
+    <div class="stage"><stencilkit-ui-cue-light></stencilkit-ui-cue-light></div>
+  </main>
+</body>
+</html>

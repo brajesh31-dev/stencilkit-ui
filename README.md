@@ -36,7 +36,7 @@
 </script>
 ```
 
-The original twelve components expose their current in-page state through `.value` and a bubbling `change` event with `detail.value`. They do not automatically submit forms or persist settings to your application. For media and permissions, check the component guide before embedding or redistributing a bundle.
+All fourteen controls expose their current in-page state through `.value` and a bubbling `change` event with `detail.value`. They do not automatically submit forms or persist settings to your application. For media and permissions, check the component guide before embedding or redistributing a bundle.
 
 ## Component directory
 
@@ -54,6 +54,8 @@ The original twelve components expose their current in-page state through `.valu
 | [Avatar](avatar/) | Close Up | Choose a portrait and prepare an image crop. |
 | [Rating](rating/) | Star Power | Set a star rating. |
 | [Theme](theme/) | Night Shift | Flip a day/night switch and read its state. |
+| [On Air](on-air/) | On Air | Switch a studio indicator between off air and live. |
+| [Cue Light](cue-light/) | Cue Light | Pick Standby, Ready, or Go. |
 
 | ☀️ Day | 🌙 Night |
 | --- | --- |
@@ -64,10 +66,9 @@ The original twelve components expose their current in-page state through `.valu
 Run these commands at the repository root with Node.js and Python 3:
 
 ```sh
-node build.mjs
-node tools/build.mjs
-node tools/check.mjs
-node tools/docs.mjs
+npm ci --ignore-scripts
+npm run build
+npm run check
 python3 -m http.server 8000
 ```
 
@@ -76,7 +77,7 @@ Open the [local gallery](http://localhost:8000/gallery/) or the [two-sided playe
 To run the existing Chromium interaction suite, make compatible `playwright-core` and Chromium installations available and set `CHROME` to the browser executable if it is not at `/usr/bin/chromium`. With the local server still running:
 
 ```sh
-node tools/test.mjs
+npm run test:browser
 ```
 
 The suite uses simulated microphone input. Running these commands is separate from verifying behavior in Safari, Firefox, or with assistive technology. See [Contributing](CONTRIBUTING.md) for what to test before changing a control.
