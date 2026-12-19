@@ -36,3 +36,10 @@ flowchart LR
 - Original baseline: `c9834bf`. Existing Pages builds and deploys through GitHub Actions.
 - Publish only after consumer checks and provenance checks. The npm owner retains final approval. Do not publish demo media just because the repository source code is MIT.
 - Keep the release notes and this checklist consistent with confirmed results. No release channel counts as verified until its artifact can be fetched or installed.
+
+## Verified milestones
+
+- PR #1 deployed 14 controls via Actions. In a 375 × 810 cold-load comparison, Chromium requested 1,803,735 bytes of initial JavaScript bodies vs. 19,070,555 bytes in eager mode. These are local uncompressed script bodies, not a real-user network-speed measurement.
+- PR #2 verified offline installation of three media-free package candidates. The validated archive manifest and tarballs are retained as a GitHub Actions artifact, not published npm versions.
+- Open gate: original asset redistribution. ElevenLabs' [general publishing guidance](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) distinguishes plan types and applicable rights, and the [product-specific terms](https://elevenlabs.io/creative-terms) include standalone-output restrictions where applicable. The repository credits the vendor but does not establish which plan or terms covered each recording. Verify that evidence or replace the sounds before expanding the package.
+- A public GitHub Release includes [automatic source archives](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). Review those payloads as well as manually attached tarballs before publishing a public release. None of this changes the current live demo.

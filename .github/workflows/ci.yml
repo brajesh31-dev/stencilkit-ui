@@ -1,7 +1,7 @@
 name: Verify StencilKit UI
 on:
   push:
-    branches: [main, release-readiness]
+    branches: [main, release-readiness, release-compatibility]
   pull_request:
   workflow_dispatch:
 
@@ -51,3 +51,30 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/gallery/ >/dev/null
           npm run test:browser -- http://127.0.0.1:8000/gallery/
+
+  portability:
+    name: Portability smoke (${{ matrix.engine }})
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright-core install --with-deps ${{ matrix.engine }}
+      - name: Check 14 narrow, reduced-motion demos and gallery keyboard actions
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/stencilkit-portability.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/gallery/ >/dev/null
+          node tools/test-portability.mjs ${{ matrix.engine }} http://127.0.0.1:8000/
