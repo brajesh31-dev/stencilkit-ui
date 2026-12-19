@@ -26,6 +26,19 @@ An installed module registers custom elements when executed in a browser. Import
 import '@brajesh31-dev/stencilkit-on-air';
 ```
 
+## Browser scripts without a package manager
+
+For a plain HTML page, [jsDelivr’s GitHub delivery](https://www.jsdelivr.com/documentation) lets you load only the selected browser script without an npm account. These two URLs pin the tested source commit and contain no embedded third-party media:
+
+```html
+<script defer src="https://cdn.jsdelivr.net/gh/brajesh31-dev/stencilkit-ui@34b6d387de7bd81b8271a289528449c999308c83/on-air/on-air.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/brajesh31-dev/stencilkit-ui@34b6d387de7bd81b8271a289528449c999308c83/cue-light/cue-light.js"></script>
+<stencilkit-ui-on-air></stencilkit-ui-on-air>
+<stencilkit-ui-cue-light></stencilkit-ui-cue-light>
+```
+
+Use only the script and element you need. Load each script once. To self-host, copy the same JavaScript file and the [MIT license](../LICENSE). These are pinned source files, not npm registry URLs or a GitHub release tag.
+
 ## Before a public registry release
 
 - Confirm the intended scope and version. Approve npm stages only through the account owner's normal authentication.

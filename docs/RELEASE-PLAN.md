@@ -31,7 +31,7 @@ flowchart LR
 
 ## Checkpoint
 
-- Working branch: `release-readiness`. The original twelve standalone bundles remain intact; the gallery defers off-screen bundles.
+- The original twelve standalone bundles remain intact; the gallery defers off-screen bundles. The release candidate covers On Air and Cue Light only.
 - The media-free packaging candidate includes two companions only; phase 8 is not complete for the original embedded-media bundle set.
 - Original baseline: `c9834bf`. Existing Pages builds and deploys through GitHub Actions.
 - Publish only after consumer checks and provenance checks. The npm owner retains final approval. Do not publish demo media just because the repository source code is MIT.
@@ -43,3 +43,6 @@ flowchart LR
 - PR #2 verified offline installation of three media-free package candidates. The validated archive manifest and tarballs are retained as a GitHub Actions artifact, not published npm versions.
 - Open gate: original asset redistribution. ElevenLabs' [general publishing guidance](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) distinguishes plan types and applicable rights, and the [product-specific terms](https://elevenlabs.io/creative-terms) include standalone-output restrictions where applicable. The repository credits the vendor but does not establish which plan or terms covered each recording. Verify that evidence or replace the sounds before expanding the package.
 - A public GitHub Release includes [automatic source archives](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). Review those payloads as well as manually attached tarballs before publishing a public release. None of this changes the current live demo.
+- PR #3 added narrow-viewport and reduced-motion smoke checks for all 14 demos in Firefox and WebKit. Chromium runs the full interaction suite.
+- PR #4 added a reproducible alternative: 24 synthesized cues and a beat, built separately from the original gallery. All four [CI jobs](https://github.com/brajesh31-dev/stencilkit-ui/actions/runs/50551517825) passed. The original gallery code and media remain unchanged.
+- The two [commit-pinned CDN entries](PACKAGING.md#browser-scripts-without-a-package-manager) were fetched and compared byte-for-byte with the GitHub source. This is a source-based candidate, not a tagged release.
