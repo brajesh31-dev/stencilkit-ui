@@ -3,7 +3,6 @@ Optional. The default build uses the checked-in sounds.
 """
 from pathlib import Path
 import numpy as np
-import soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
 root=Path(__file__).resolve().parents[1]/"sounds"
 R=48000
@@ -57,7 +56,11 @@ def rhodes(notes,dur,decay=4):
   phase=2*np.pi*f*(t+.00032*np.sin(t*19))+i*.42
   out+=(np.sin(phase+.79*np.sin(phase*2)*np.exp(-12*t))+.12*np.sin(phase*3.01))*np.exp(-decay*t)
  return norm(filt(out,3300)*env(t,.008,.055))
-def make(recordings=None,render=None):
+def write_wave(path, pcm, rate):
+ import soundfile as sf
+ sf.write(path, pcm, rate)
+
+def make(recordings=None,render=None,writer=write_wave):
  k,s,h=kick(),snare(),hat()
  if recordings:
   a,b,c,d,rip,slap,grind=recordings
@@ -73,7 +76,7 @@ def make(recordings=None,render=None):
   mix=norm(np.tanh(mix[:n]*1.46))
   pcm=resample_poly(mix*.87,2,3)
   if render:render(name,pcm)
-  else:sf.write(root/(name+'.wav'),pcm,32000)
+  else:writer(root/(name+'.wav'),pcm,32000)
  cue('open',(0,slap,.46),(0,a,.52),(.035,k,.58))
  cue('flip',(0,b[:5400]*env(time(.1125)),.57),(0,h,.36))
  cue('lock',(0,k,.65),(0,s,.47),(0,slap,.5),(.01,rhodes([50,57,60,65,69],.46,7),.41))
@@ -135,5 +138,5 @@ def make(recordings=None,render=None):
    for j,n in enumerate([76,74,69,65] if bar==1 else [69,67,64,61]):
     put(base+[.52,1.32,2.55,3.29][j],rhodes([n,n-12],.26,5.2),.16,.19)
  song=np.tanh(1.35*song)*.84
- sf.write(root/'beat.wav',song,R)
+ writer(root/'beat.wav',song,R)
 if __name__=='__main__':make()

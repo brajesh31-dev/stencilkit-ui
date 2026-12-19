@@ -1,7 +1,7 @@
 name: Verify StencilKit UI
 on:
   push:
-    branches: [main, release-readiness, release-compatibility]
+    branches: [main, release-readiness, release-compatibility, original-audio-candidate]
   pull_request:
   workflow_dispatch:
 
@@ -78,3 +78,33 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/gallery/ >/dev/null
           node tools/test-portability.mjs ${{ matrix.engine }} http://127.0.0.1:8000/
+
+  synthesized-audio:
+    name: Verify isolated audio candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned synthesis dependencies
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+      - name: Verify matching deterministic audio and untouched originals
+        run: |
+          set -euo pipefail
+          audio="$RUNNER_TEMP/stencilkit-audio"
+          repeat="$RUNNER_TEMP/stencilkit-audio-repeat"
+          candidate="$RUNNER_TEMP/stencilkit-candidate"
+          python tools/synth-only.py "$audio"
+          python tools/synth-only.py "$repeat"
+          diff -r "$audio" "$repeat"
+          node tools/build.mjs --synth-audio-dir="$audio" --candidate-dir="$candidate"
+          test "$(find "$candidate" -name '*.js' | wc -l)" -eq 12
+          git diff --exit-code
