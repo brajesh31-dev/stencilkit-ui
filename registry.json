@@ -1,0 +1,235 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "stencilkit-ui",
+  "homepage": "https://brajesh31-dev.github.io/stencilkit-ui/",
+  "items": [
+    {
+      "name": "assignee",
+      "type": "registry:file",
+      "title": "Cast Call",
+      "description": "Click a name or drag to choose a host. The card lifts, each candidate puts on a mask, then the matching portrait slides into place within the header.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "assignee",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "assignee/assignee.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/assignee.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/assignee.js as a classic script. Insert <stencilkit-ui-assignee></stencilkit-ui-assignee> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Three fixed sample people."
+    },
+    {
+      "name": "password",
+      "type": "registry:file",
+      "title": "No Peeking",
+      "description": "Type a sample password and slide the star to reveal it. One wipe exchanges two prints as the password becomes readable.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "password",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "password/password.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/password.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/password.js as a classic script. Insert <stencilkit-ui-password></stencilkit-ui-password> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Use sample text only. The value is the visibility flag. The control never emits the password in change events."
+    },
+    {
+      "name": "save",
+      "type": "registry:file",
+      "title": "Save for Later",
+      "description": "Pull the bookmark to save the record sleeve. The sleeve flips to its masked cover and the vinyl slides out. A check marks the saved state.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "save",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "save/save.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/save.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/save.js as a classic script. Insert <stencilkit-ui-save></stencilkit-ui-save> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. The host app handles saving."
+    },
+    {
+      "name": "scratch",
+      "type": "registry:file",
+      "title": "Night Circuit",
+      "description": "Play the beat and scratch the vinyl in either direction. The hand becomes a glove. Playback follows the direction and speed of the drag.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "scratch",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "scratch/scratch.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/scratch.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/scratch.js as a classic script. Insert <stencilkit-ui-scratch></stencilkit-ui-scratch> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. AudioWorklet needs HTTPS or localhost. The value is a mix number from 1 to 5."
+    },
+    {
+      "name": "mute",
+      "type": "registry:file",
+      "title": "Sound Check",
+      "description": "Slide the switch to ring the bell. The singer leans into a note as the bell rings.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "mute",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "mute/mute.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/mute.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/mute.js as a classic script. Insert <stencilkit-ui-mute></stencilkit-ui-mute> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. True means alerts are on. This switch only plays a test sound."
+    },
+    {
+      "name": "undo",
+      "type": "registry:file",
+      "title": "Paper Jam",
+      "description": "Shred Take 07 and wind the five pieces back together. The rollers feed the paper through five slits. Turn the crank to line the strips up again.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "undo",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "undo/undo.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/undo.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/undo.js as a classic script. Insert <stencilkit-ui-undo></stencilkit-ui-undo> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. True means shredded. The ticket is a sample track and no files are deleted."
+    },
+    {
+      "name": "copy",
+      "type": "registry:file",
+      "title": "Carbon Copy",
+      "description": "Pull a duplicate ticket to copy the link. A second ink print peels away. A receipt confirms the clipboard write.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "copy",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "copy/copy.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/copy.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/copy.js as a classic script. Insert <stencilkit-ui-copy></stencilkit-ui-copy> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Copies an example.org link. A selectable fallback appears when access is denied."
+    },
+    {
+      "name": "voice",
+      "type": "registry:file",
+      "title": "Hot Mic",
+      "description": "Hold the microphone to record a voice message. The speech balloon grows out of the singer’s mouth. Its bars follow the input level.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "voice",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "voice/voice.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/voice.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/voice.js as a classic script. Insert <stencilkit-ui-voice></stencilkit-ui-voice> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Needs microphone permission on HTTPS or localhost. The value is a local audio Blob or null. Recordings stop after 60 seconds."
+    },
+    {
+      "name": "queue",
+      "type": "registry:file",
+      "title": "Cut in Line",
+      "description": "Lift a track to reorder the queue. A claw pulls the row out. Pause in a gap to hear two beats before dropping it.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "queue",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "queue/queue.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/queue.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/queue.js as a classic script. Insert <stencilkit-ui-queue></stencilkit-ui-queue> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Three sample tracks. The value lists their zero-based indices in playback order."
+    },
+    {
+      "name": "avatar",
+      "type": "registry:file",
+      "title": "Close Up",
+      "description": "Swipe through the cast or crop your own photo. Each preview slides into the center and puts on its mask. Set prints the circular crop.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "avatar",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "avatar/avatar.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/avatar.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/avatar.js as a classic script. Insert <stencilkit-ui-avatar></stencilkit-ui-avatar> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Zero-based carousel index, or null for a local photo. Exports a 512 × 512 PNG."
+    },
+    {
+      "name": "rating",
+      "type": "registry:file",
+      "title": "Star Power",
+      "description": "Slide across the row to rate the mix. The stars flip to gold and the score follows the pointer.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "rating",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "rating/rating.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/rating.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/rating.js as a classic script. Insert <stencilkit-ui-rating></stencilkit-ui-rating> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Whole scores from 1 to 5."
+    },
+    {
+      "name": "theme",
+      "type": "registry:file",
+      "title": "Night Shift",
+      "description": "Pull the light cord to put the station fox to sleep. The shade closes in nine strips. The fox lands on the desk, breathes and snores.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "theme",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "theme/theme.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/theme.js"
+        }
+      ],
+      "docs": "Load ./stencilkit-ui/theme.js as a classic script. Insert <stencilkit-ui-theme></stencilkit-ui-theme> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. True means night. Set the surrounding theme in your change listener."
+    }
+  ]
+}

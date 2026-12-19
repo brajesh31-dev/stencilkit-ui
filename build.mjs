@@ -1,0 +1,31 @@
+import {soundtrack} from './tools/sample.mjs'
+import {mkdirSync,readFileSync,writeFileSync,copyFileSync,readdirSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {resolve} from 'node:path'
+const out=resolve(process.argv[2] || 'dist')
+process.chdir(fileURLToPath(new URL('.',import.meta.url)))
+mkdirSync(out,{recursive:true})
+const source=name=>readFileSync('src/'+name,'utf8')
+const put=(file,body)=>writeFileSync(out+'/'+file,body)
+const copy=file=>copyFileSync(file,out+'/'+file.split('/').pop())
+const embed=(file,type)=>'data:'+type+';base64,'+readFileSync(file).toString('base64')
+const samples=soundtrack()
+const cues=source('cues.js').replace('/* KIT */',()=>JSON.stringify(samples))
+const more=source('more.js').replace('/* UNDO */',()=>source('undo.js'))
+ .replace('/* AUDIO_ENGINE */',()=>source('platter.js')+'\n'+source('sound.js'))
+// Side A also works as a standalone script. Inline its images, cues and type.
+let elements=source('elements.js').replace('/* CUES */',()=>cues)
+ .replace('/* MORE_CONTROLS */',()=>more)
+ .replace('ASSET_FONT',embed('fonts/anton.woff2','font/woff2'))
+for(const [token,filename] of Object.entries({
+ ASSET_GAZE:'dj',ASSET_CREW:'crew',ASSET_POSES:'poses',
+ MASKED_DJ:'mask-dj',MASKED_CREW:'mask-crew',MASKED_LOUD:'mask-loud'
+}))elements=elements.replace(token,embed('assets/'+filename+'.webp','image/webp'))
+put('elements.js',elements)
+put('common.js',cues+'\n'+source('common.js'))
+for(const name of ['index.html','style.css','lettering.js','motion.js','masks.js','actions.js','fox.js','studio.js'])copy('src/'+name)
+for(const name of ['voices','objects','masks','fox-mask'])copy('assets/'+name+'.webp')
+for(const file of readdirSync('fonts'))copy('fonts/'+file)
+copy('sounds/beat.wav')
+copy('LICENSE')
+console.log('Built StencilKit UI in '+out)
