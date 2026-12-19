@@ -29,8 +29,8 @@ export function soundtrack(){
 
 // Queue auditions use bars 0, 1 and 2. Keep those PCM samples verbatim.
 // The full four-bar master remains available to the station player.
-export function queueBeat(){
- const wav=readFileSync('sounds/beat.wav')
+export function queueBeat(path='sounds/beat.wav'){
+ const wav=readFileSync(path)
  const bytes=3*4*60/90*48000*4
  if(wav.toString('ascii',0,4)!=='RIFF'||wav.toString('ascii',8,16)!=='WAVEfmt '||
     wav.readUInt16LE(20)!==1||wav.readUInt16LE(22)!==2||wav.readUInt32LE(24)!==48000||

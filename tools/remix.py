@@ -1,7 +1,8 @@
 """Rebuild the audio inside the UI. No separate sound files are exported."""
 from pathlib import Path
 import base64,hashlib,json,os,urllib.request
-from synthesize import make,np,sf,time,filt,norm,env
+import soundfile as sf
+from synthesize import make,np,time,filt,norm,env
 cache=Path(os.environ.get('STENCILKIT_UI_SOURCES',Path.home()/'.cache/stencilkit-ui/sources'))
 cache.mkdir(parents=True,exist_ok=True)
 urls={
