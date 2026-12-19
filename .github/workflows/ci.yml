@@ -1,0 +1,45 @@
+name: Verify StencilKit UI
+on:
+  push:
+    branches: [main, release-readiness]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build and verify deterministic generated files
+        run: |
+          npm run build
+          npm run check
+          git diff --exit-code -- .
+      - name: Pack and inspect the media-free release candidates
+        run: npm run pack:verify
+      - name: Install pinned Chromium
+        run: npx --no-install playwright-core install --with-deps chromium
+      - name: Exercise the gallery and component demos
+        run: |
+          set -euo pipefail
+          export CHROME="$(node -p "require('playwright-core').chromium.executablePath()")"
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/stencilkit-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/gallery/ >/dev/null
+          npm run test:browser -- http://127.0.0.1:8000/gallery/

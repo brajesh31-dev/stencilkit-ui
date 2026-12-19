@@ -1,0 +1,38 @@
+# 🎛️ StencilKit UI release plan
+
+The live site stays available while changes are validated. Existing controls and public URLs are compatibility requirements, not a reason to skip fixing internals.
+
+| Phase | Work | Exit check |
+|---|---|---|
+| 1. Baseline | Record the starting commit, build and measure the existing controls | Reproducible build and static checks |
+| 2. Components | Preserve the twelve controls; add on-air and cue-light companions; document stable APIs | Old and new demos work with keyboard, pointer and touch |
+| 3. Performance | Defer off-screen heavy work and inventory media duplication | Record before/after startup bytes and prevent bundle regressions |
+| 4. Accessibility and safety | Reduced motion, names, focus, contrast, input and media handling; document asset rights | Interaction tests and explicit review of unresolved items |
+| 5. Docs and repository | README with images and diagrams, contribution, support, security, notices and change history | References resolve and instructions follow actual behavior |
+| 6. Continuous testing | Validate static builds, interactions, packaging and deployment separately | Passing required jobs and clean deployment inputs |
+| 7. Package design | Framework-free umbrella and component-only installers | Test package contents and fresh installs with no source checkout |
+| 8. Distribution | Publish rights-cleared GitHub assets/packages only; prepare npm handoff | Verify package identity, archive contents and license chain |
+| 9. CDN and registry | Verify links, pinned URL and install parity | Fresh consumer verification against actual release |
+| 10. Release and evidence | Changelog, release notes, Pages, tests and owner handoff | Tagged GitHub release, live checks, and precise outstanding blockers |
+
+## Change flow
+
+```mermaid
+flowchart LR
+  A[Baseline and source audit] --> B[Component and performance changes]
+  B --> C[Static and browser tests]
+  C --> D[Pack and verify]
+  D --> E{Media redistribution cleared?}
+  E -->|Yes| F[Release eligible artifacts]
+  E -->|Not yet| G[Hold affected artifacts and document why]
+  C --> H[GitHub Pages smoke test]
+  F --> I[Owner npm approval or publish]
+```
+
+## Checkpoint
+
+- Working branch: `release-readiness`. The original twelve standalone bundles remain intact; the gallery defers off-screen bundles.
+- The media-free packaging candidate includes two companions only; phase 8 is not complete for the original embedded-media bundle set.
+- Original baseline: `c9834bf`. Existing Pages builds and deploys through GitHub Actions.
+- Publish only after consumer checks and provenance checks. The npm owner retains final approval. Do not publish demo media just because the repository source code is MIT.
+- Keep the release notes and this checklist consistent with confirmed results. No release channel counts as verified until its artifact can be fetched or installed.

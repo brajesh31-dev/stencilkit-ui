@@ -2,8 +2,13 @@ import {specs} from './spec.mjs'
 import {read,put} from './files.mjs'
 const repo='https://github.com/brajesh31-dev/stencilkit-ui'
 const site='https://brajesh31-dev.github.io/stencilkit-ui/'
-const summary='Twelve web controls from a pirate radio station. One plain JavaScript file per control, with its own drawings, fonts and sound.'
-const items=[],cards=[],toc=[],scripts=[]
+const companions=[
+ {id:'on-air',name:'On Air',hint:'Switch the studio broadcast lamp on or off.',motion:'A visible status label follows the mechanical lamp.'},
+ {id:'cue-light',name:'Cue Light',hint:'Signal Standby, Ready or Go to the studio.',motion:'The cue changes with native radio-button keyboard controls.'}
+]
+const count=specs.length+companions.length
+const summary='Interactive radio-studio controls with standalone JavaScript demos, tactile artwork and optional sound.'
+const items=[],cards=[],toc=[]
 const html=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const head=title=>`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -29,9 +34,8 @@ for(const s of specs){
  const docs='Load ./stencilkit-ui/'+id+'.js as a classic script. Insert '+element+' and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. '+limits
  const prompt='Add '+name+' from '+repo+' to this page. '+hint+' Run '+install+' or copy '+file+' into public/stencilkit-ui/. '+docs+' Keep the artwork and audio inside the file. Test with touch and keyboard.'
  const script='<script defer src="../'+file+'"></script>'
- scripts.push(script)
  const controls=`<div class="actions"><button data-copy="${install}">Copy install</button><button data-copy="${html(prompt)}">Copy a prompt</button></div>`
- const card=`<article id="${id}">
+ const card=`<article id="${id}" data-preview-src="../${file}">
  <div class="stage">${element}</div>
  <div class="info"><h2><a href="../${id}/"><em>${num}</em> ${name}</a></h2>
  <p>${hint}</p>${controls}</div>
@@ -54,6 +58,18 @@ ${script}\n${foot}`)
  items.push({name:id,type:'registry:file',title:name,description:hint+' '+motion,author:'Brajesh Kumar <https://github.com/brajesh31-dev>',categories:[id,'animation'],files:[{path:file,type:'registry:file',target:'~/public/stencilkit-ui/'+id+'.js'}],docs})
  toc.push('- ['+name+']('+repo+'/tree/main/'+id+') — '+hint+' '+docs)
 }
+for(const [index,{id,name,hint,motion}] of companions.entries()){
+ const file=id+'/'+id+'.js'
+ const tag='stencilkit-ui-'+id
+ const install='npx shadcn add brajesh31-dev/stencilkit-ui/'+id
+ cards.push(`<article id="${id}" data-preview-src="../${file}">
+  <div class="stage"><${tag}></${tag}></div>
+  <div class="info"><h2><a href="../${id}/"><em>${specs.length+index+1}</em> ${name}</a></h2>
+  <p>${hint}</p><div class="actions"><button data-copy="${install}">Copy install</button></div></div>
+ </article>`)
+ items.push({name:id,type:'registry:file',title:name,description:hint+' '+motion,author:'Brajesh Kumar <https://github.com/brajesh31-dev>',categories:[id,'animation'],files:[{path:file,type:'registry:file',target:'~/public/stencilkit-ui/'+id+'.js'}]})
+ toc.push('- ['+name+']('+repo+'/tree/main/'+id+') — '+hint+' '+motion)
+}
 put('registry.json',JSON.stringify({$schema:'https://ui.shadcn.com/schema/registry.json',name:'stencilkit-ui',homepage:site,items},null,2)+'\n')
 put('llms.txt',md('# StencilKit UI','','> '+summary,'','Live gallery: '+site,'Source and license: '+repo,'','## Controls','',
  'Run npx shadcn add brajesh31-dev/stencilkit-ui/<slug> using the directory name as slug. Each file registers a custom element with an open shadow root. Preserve the font licenses. For more controls read '+repo+'/blob/main/skills/stencilkit-ui/SKILL.md.','',...toc))
@@ -61,9 +77,9 @@ put('index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>St
 put('gallery/index.html',head('StencilKit UI · Dead Air FM')+`
 <body><header><strong>★ DEAD AIR FM</strong><a href="${repo}">GitHub ↗</a></header>
 <div class="mast"><h1 aria-label="StencilKit UI">${[...'STENCILKIT UI'].map(c=>'<span aria-hidden="true">'+c+'</span>').join('')}</h1>
-<p>12 WEB CONTROLS</p></div>
+<p>${count} WEB CONTROLS</p></div>
 <main>${cards.join('\n')}</main>
 <footer>Made by Brajesh Kumar ${credit} <a href="${repo}/tree/main/making-of">Making of ↗</a></footer>
-${scripts.join('\n')}\n${foot}`)
+${foot}`)
 put('skills/stencilkit-ui/core.js',read('core.js'))
-console.log('12 demos, guides, gallery and registry verified')
+console.log(count+' demos, guides, gallery and registry verified')

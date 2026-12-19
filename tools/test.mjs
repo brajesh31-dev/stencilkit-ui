@@ -4,6 +4,7 @@ import {createRequire} from 'node:module'
 import {specs} from './spec.mjs'
 const {chromium}=createRequire(import.meta.url)(process.env.PW||'playwright-core')
 const gallery=new URL(process.argv[2]||'http://localhost:8000/gallery/')
+const eagerGallery=new URL(gallery); eagerGallery.searchParams.set('eager','1')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
  args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']})
 try{
@@ -38,6 +39,12 @@ try{
   }
  }
  await page.goto(gallery.href)
+ await page.waitForFunction(()=>customElements.get('stencilkit-ui-assignee'))
+ assert.equal(await page.evaluate(()=>[...document.scripts].some(s=>s.src.endsWith('/queue/queue.js'))),false,'Queue script was loaded above the fold')
+ await page.locator('#queue').scrollIntoViewIfNeeded()
+ await page.waitForFunction(()=>customElements.get('stencilkit-ui-queue'))
+ await page.goto(eagerGallery.href)
+ await page.waitForFunction(()=>[...document.querySelectorAll('article[data-preview-src] .stage > *')].every(el=>!!customElements.get(el.localName)))
  await check()
  await checkLettering()
  const control=id=>page.locator('stencilkit-ui-'+id)
@@ -156,6 +163,15 @@ try{
  await page.waitForSelector('body.night')
  await checkLettering()
  assert.equal(await page.evaluate(()=>seen.size),12)
+ const air=control('on-air'), airButton=air.getByRole('button',{name:'On air'})
+ assert.equal(await airButton.getAttribute('aria-pressed'),'false')
+ await airButton.press('Space')
+ await value('on-air',true)
+ assert.equal(await airButton.getAttribute('aria-pressed'),'true')
+ const cue=control('cue-light')
+ assert.equal(await cue.getByRole('radio',{name:/Standby/i}).isChecked(),true)
+ await cue.getByRole('radio',{name:/Standby/i}).press('ArrowRight')
+ await value('cue-light','ready')
  await check()
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:320,height:630})
@@ -166,5 +182,10 @@ try{
   await check()
   await checkLettering()
  }
- console.log('12 demos and gallery passed')
+ for(const [slug,role] of [['on-air','button'],['cue-light','radio']]){
+  await page.goto(new URL('../'+slug+'/',gallery).href)
+  assert.ok(await control(slug).getByRole(role).first().isVisible())
+  await check()
+ }
+ console.log('14 demos and gallery passed')
 }finally{await browser.close()}
