@@ -1,7 +1,7 @@
 name: Verify StencilKit UI
 on:
   push:
-    branches: [main, release-readiness, release-compatibility]
+    branches: [main, release-readiness, release-compatibility, original-audio-candidate]
   pull_request:
   workflow_dispatch:
 
@@ -94,7 +94,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned synthesis dependencies
-        run: python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
       - name: Verify matching deterministic audio and untouched originals
         run: |
           set -euo pipefail
