@@ -313,6 +313,20 @@ try{
  await value('line-check',['deck'])
  await deck.press('Space')
  await value('line-check',[])
+ const deadAir=control('dead-air-timer')
+ await deadAir.evaluate(e=>{
+  e.value=1;
+  e.addEventListener('elapsed',()=>e.dataset.elapsed=String(Number(e.dataset.elapsed||0)+1))
+ })
+ await deadAir.getByRole('button',{name:'Start',exact:true}).press('Space')
+ await page.waitForFunction(()=>document.querySelector('stencilkit-ui-dead-air-timer')?.dataset.elapsed==='1')
+ await deadAir.getByRole('button',{name:'Reset',exact:true}).tap()
+ assert.equal(await deadAir.getAttribute('data-elapsed'),'1')
+ const broadcast=control('broadcast-slate')
+ await broadcast.getByRole('radio',{name:'Preview',exact:true}).press('ArrowRight')
+ await value('broadcast-slate','air')
+ await broadcast.getByRole('radio',{name:'Cut',exact:true}).press('Space')
+ await value('broadcast-slate','cut')
  await check()
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:320,height:630})
@@ -323,10 +337,10 @@ try{
   await check()
   await checkLettering()
  }
- for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button'],['signal-sweep','slider'],['splice-mark','slider'],['monitor-mix','slider'],['needle-gauge','button'],['booth-latch','button'],['recording-armer','button'],['channel-strip','radio'],['tape-speed','radio'],['dubbing-pair','button'],['cartridge-cradle','combobox'],['line-check','checkbox']]){
+ for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button'],['signal-sweep','slider'],['splice-mark','slider'],['monitor-mix','slider'],['needle-gauge','button'],['booth-latch','button'],['recording-armer','button'],['channel-strip','radio'],['tape-speed','radio'],['dubbing-pair','button'],['cartridge-cradle','combobox'],['line-check','checkbox'],['dead-air-timer','button'],['broadcast-slate','radio']]){
   await page.goto(new URL('../'+slug+'/',gallery).href)
   assert.ok(await control(slug).getByRole(role).first().isVisible())
   await check()
  }
- console.log('27 demos and gallery passed')
+ console.log('29 demos and gallery passed')
 }finally{await browser.close()}
