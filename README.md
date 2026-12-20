@@ -17,7 +17,7 @@
 
 ## Quick start
 
-[Media-free v1.0.0](https://github.com/brajesh31-dev/stencilkit-ui/releases/tag/media-free-v1.0.0) ships 17 standalone controls and an umbrella package. [Install options and package scope](docs/PACKAGING.md) distinguish GitHub Packages, public downloads, pinned CDN, and npm staging.
+[Full download edition v1.1.0](https://github.com/brajesh31-dev/stencilkit-ui/releases/tag/v1.1.0) contains all 29 controls, the umbrella package, and an offline starter gallery. It keeps the original visuals and uses CC0 replacement cues; the [live gallery](https://brajesh31-dev.github.io/stencilkit-ui/) keeps its existing audio. See [install options](docs/PACKAGING.md) for current package channels. The [media-free v1.0.0 archive](https://github.com/brajesh31-dev/stencilkit-ui/releases/tag/media-free-v1.0.0) remains available.
 
 **Try a control:** Open the [gallery](https://brajesh31-dev.github.io/stencilkit-ui/) and interact with it directly. Each card opens an individual demo. Add `?embed=1` to an individual demo URL to hide its page controls.
 
@@ -42,7 +42,7 @@ Controls expose their in-page state through `.value` and report user changes wit
 
 ### Studio expansion
 
-Fifteen new controls follow the original station’s paper, mechanical, and ink-register motion. A committed state remains readable without animation. See [choreography and timings](docs/CHOREOGRAPHY.md) and the [packaging guide](docs/PACKAGING.md) for the current media-free scope.
+Fifteen new controls follow the original station’s paper, mechanical, and ink-register motion. A committed state remains readable without animation. See [choreography and timings](docs/CHOREOGRAPHY.md) and the [packaging guide](docs/PACKAGING.md) for both release editions.
 
 ![Live screenshots of Patch Bay, Take Slate, Needle Gauge, and Broadcast Slate](docs/studio-expansion.jpg)
 
