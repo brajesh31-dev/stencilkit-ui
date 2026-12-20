@@ -26,3 +26,5 @@ Run npx shadcn add brajesh31-dev/stencilkit-ui/<slug> using the directory name a
 - [Patch Bay](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/patch-bay) — Route a signal to Booth, Desk, or Return. The plug lifts out, crosses, seats and leaves the cable to settle.
 - [Take Slate](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/take-slate) — Log the next or previous take. A clapper hinge strikes as a new printed number seats behind a cutout.
 - [Signal Sweep](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/signal-sweep) — Tune the studio frequency with an FM dial. The red needle follows the hand and settles at the ink tick.
+- [Splice Mark](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/splice-mark) — Set an edit cue on a strip of tape. The cutter drops, rebounds and leaves a mark at the committed cue.
+- [Monitor Mix](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/monitor-mix) — Set the monitor return level. A worn fader moves the printed tick and twenty-segment return meter.
