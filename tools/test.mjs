@@ -239,6 +239,35 @@ try{
  await page.mouse.up()
  assert.equal(await range.inputValue(),'104.7')
  assert.equal(await sweep.getAttribute('data-cancel-changes'),null)
+ const splice=control('splice-mark')
+ const cuePosition=splice.getByRole('slider',{name:'Cue position'})
+ await cuePosition.press('End')
+ await value('splice-mark',30)
+ const tape=await splice.locator('svg').boundingBox()
+ const tapePoint=(x,y)=>[tape.x+x*tape.width/640,tape.y+y*tape.height/306]
+ await page.mouse.move(...tapePoint(88,166))
+ await page.mouse.down()
+ await page.mouse.move(...tapePoint(320.5,166),{steps:5})
+ assert.equal(await splice.evaluate(e=>e.value),30)
+ assert.equal(await cuePosition.inputValue(),'15')
+ await page.mouse.up()
+ await value('splice-mark',15)
+ const mix=control('monitor-mix')
+ const level=mix.getByRole('slider',{name:'Monitor level'})
+ await mix.evaluate(e=>e.addEventListener('change',a=>{
+  e.dataset.changes=String(Number(e.dataset.changes||0)+1)
+  e.dataset.last=String(a.detail.value)
+ }))
+ await level.press('Home')
+ await value('monitor-mix',0)
+ assert.equal(await mix.locator('.led[data-hot]').count(),0)
+ await level.press('End')
+ await value('monitor-mix',100)
+ assert.equal(await mix.locator('.led[data-hot]').count(),20)
+ assert.equal(await mix.getAttribute('data-last'),'100')
+ await mix.evaluate(e=>{e.value=34;e.disabled=true})
+ assert.equal(await level.isDisabled(),true)
+ assert.equal(await mix.getAttribute('data-changes'),'2')
  await check()
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:320,height:630})
@@ -249,10 +278,10 @@ try{
   await check()
   await checkLettering()
  }
- for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button'],['signal-sweep','slider']]){
+ for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button'],['signal-sweep','slider'],['splice-mark','slider'],['monitor-mix','slider']]){
   await page.goto(new URL('../'+slug+'/',gallery).href)
   assert.ok(await control(slug).getByRole(role).first().isVisible())
   await check()
  }
- console.log('17 demos and gallery passed')
+ console.log('19 demos and gallery passed')
 }finally{await browser.close()}
