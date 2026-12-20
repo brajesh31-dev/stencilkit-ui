@@ -23,6 +23,10 @@ An installed module registers custom elements when executed in a browser. Import
 import '@brajesh31-dev/stencilkit-on-air';
 ```
 
+## Media-free source download candidate
+
+`node tools/package-source.mjs` creates a deterministic ZIP with inline previews and 37 allowlisted files (including the 17 individual guides and MIT license). Extract it and run a static local server to use the components without npm. This ZIP is a separate artifact, not a change to GitHub’s automatically attached source archive.
+
 ## Browser scripts without a package manager
 
 For a plain HTML page, [jsDelivr’s GitHub delivery](https://www.jsdelivr.com/documentation) lets you load only the selected browser script without an npm account. These two URLs pin the tested source commit and contain no embedded third-party media:
