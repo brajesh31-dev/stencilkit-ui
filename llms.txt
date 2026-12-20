@@ -31,3 +31,8 @@ Run npx shadcn add brajesh31-dev/stencilkit-ui/<slug> using the directory name a
 - [Needle Gauge](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/needle-gauge) — Inspect the signal and hold its highest level. The black needle settles while a red witness remembers the peak.
 - [Booth Latch](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/booth-latch) — Open or secure the booth. A brass tongue catches in its keeper and turns the striped status flag.
 - [Recording Armer](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/recording-armer) — Lift the guard before arming the deck. The guard clears the lever, then a red flag overshoots and seats.
+- [Channel Strip](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/channel-strip) — Choose which source to preview. Printed strips trade places behind one clip window.
+- [Tape Speed](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/tape-speed) — Set the deck transport speed. Reels pull the tape through a short burst then brake and settle.
+- [Dubbing Pair](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/dubbing-pair) — Link or separate the two dubbing heads. Two bridge halves join across a seam with contact and rebound.
+- [Cartridge Cradle](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/cartridge-cradle) — Seat a cartridge in the station deck. The cartridge follows a guide and finds a spring notch.
+- [Line Check](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/line-check) — Mark the ready lines on the call sheet. Individual punch heads contact, print, and rewind.
