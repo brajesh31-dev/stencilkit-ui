@@ -302,6 +302,24 @@
           "target": "~/public/stencilkit-ui/take-slate.js"
         }
       ]
+    },
+    {
+      "name": "signal-sweep",
+      "type": "registry:file",
+      "title": "Signal Sweep",
+      "description": "Tune the studio frequency with an FM dial. The red needle follows the hand and settles at the ink tick.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "signal-sweep",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "signal-sweep/signal-sweep.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/signal-sweep.js"
+        }
+      ]
     }
   ]
 }
