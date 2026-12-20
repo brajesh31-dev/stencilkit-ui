@@ -1,0 +1,143 @@
+name: Verify and release full StencilKit UI
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/full-release.yml'
+      - 'tools/pack-full.mjs'
+      - 'tools/release-audio.py'
+      - 'tools/publish-github-packages.mjs'
+      - 'tools/test-packed-browser.mjs'
+  push:
+    branches: [main]
+    paths: ['.github/stencilkit-full-release.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: stencilkit-full-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TAG: v1.1.0
+  ARCHIVE_SHA: 2f7e2036e35e983fd9459a805d25f96bb95d169edf07368d70253810abf13207
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - name: Build licensed download edition without touching live demos
+        run: |
+          set -euo pipefail
+          curl --retry 2 -fsSL https://codeload.github.com/Calinou/kenney-ui-audio/zip/8c3d81b9159d058c444f89d12d518276b0b09345 -o "$RUNNER_TEMP/audio.zip"
+          python tools/release-audio.py "$RUNNER_TEMP/audio.zip" "$RUNNER_TEMP/audio" --archive-sha256 "$ARCHIVE_SHA"
+          node tools/build.mjs --synth-audio-dir="$RUNNER_TEMP/audio" --candidate-dir="$RUNNER_TEMP/bundles"
+          node tools/pack-full.mjs "$RUNNER_TEMP/bundles" "$RUNNER_TEMP/audio" "$RUNNER_TEMP/full"
+          git diff --exit-code
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - name: Install and load 29 components and umbrella
+        run: node tools/test-packed-browser.mjs "$RUNNER_TEMP/full" --full
+      - name: Hash tested artifacts
+        run: cd "$RUNNER_TEMP/full" && sha256sum *.tgz *.zip pack-manifest.json > SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stencilkit-full-v1.1.0
+          path: |
+            ${{ runner.temp }}/full/*.tgz
+            ${{ runner.temp }}/full/*.zip
+            ${{ runner.temp }}/full/pack-manifest.json
+            ${{ runner.temp }}/full/SHA256SUMS
+          if-no-files-found: error
+
+  github-release:
+    if: github.repository == 'brajesh31-dev/stencilkit-ui' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@brajesh31-dev'
+      - name: Require a one-file marker on the exact green main parent
+        run: |
+          set -euo pipefail
+          name='.github/stencilkit-full-release.json'
+          sha="$(jq -er 'select(.scope=="full-cc0" and .version=="1.1.0").verified_ref' "$name")"
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$(git rev-parse HEAD^)" == "$sha" ]]
+          [[ "$(git diff-tree --no-commit-id --name-only -r HEAD)" == "$name" ]]
+          [[ "$GITHUB_SHA" == "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" ]]
+          gh api -X GET "repos/$GITHUB_REPOSITORY/actions/runs" -f "head_sha=$sha" -F per_page=50 | jq -e --arg sha "$sha" '([.workflow_runs[] | select(.head_sha==$sha and .head_branch=="main" and .conclusion=="success") | .name] | unique) as $n | ($n|index("Verify StencilKit UI")) != null and ($n|index("Deploy StencilKit UI")) != null'
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists. Inspect it rather than replacing it."; exit 1
+          fi
+      - uses: actions/download-artifact@v7
+        with:
+          name: stencilkit-full-v1.1.0
+          path: ${{ runner.temp }}/full
+      - name: Create a source snapshot from the exact tested archive
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/full"
+          sha256sum -c SHA256SUMS
+          unzip -q "stencilkit-ui-$TAG.zip"
+          cd "stencilkit-ui-$TAG"
+          git init -q --initial-branch=main
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r path; do
+            git add -- "$path"
+            git commit -q -m "Export verified StencilKit source: $path"
+            [[ "$(git diff-tree --root --no-commit-id -r --name-only HEAD | wc -l)" -eq 1 ]]
+          done < <(find . -path ./.git -prune -o -type f -print | LC_ALL=C sort)
+          [[ "$(git ls-tree -r --name-only HEAD | wc -l)" -eq 96 ]]
+          git tag -a "$TAG" -m "StencilKit full CC0 download edition from $GITHUB_SHA"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git push origin "refs/tags/$TAG:refs/tags/$TAG"
+          gh api "repos/$GITHUB_REPOSITORY/zipball/$TAG" >"$RUNNER_TEMP/full/automatic.zip"
+          python - "$RUNNER_TEMP/full/automatic.zip" "$RUNNER_TEMP/full/stencilkit-ui-$TAG.zip" <<'PY'
+          import sys, zipfile
+          def files(path):
+              with zipfile.ZipFile(path) as z:
+                  assert z.testzip() is None
+                  names=[name for name in z.namelist() if not name.endswith("/")]
+                  assert len(names)==len(set(names))==96
+                  return {name.split("/",1)[1]:z.read(name) for name in names}
+          assert files(sys.argv[1])==files(sys.argv[2])
+          PY
+      - name: Attach verified downloads to a fresh GitHub Release
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/full"
+          notes='All 29 StencilKit controls, one umbrella tarball, one tarball per component, and an offline source gallery. This download edition preserves the original artwork and interactions and uses Kenney UI Audio (CC0) for the replacement cues. The existing live gallery is unchanged. See the included notices and SHA256SUMS. Public npm is a separate approval step.'
+          gh release create "$TAG" ./*.tgz "./stencilkit-ui-$TAG.zip" ./pack-manifest.json ./SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --title "StencilKit UI $TAG: full download edition" --notes "$notes"
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets|length')" = 33
+      - name: Publish exact artifacts to GitHub Packages only
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: node tools/publish-github-packages.mjs "$RUNNER_TEMP/full" --full
