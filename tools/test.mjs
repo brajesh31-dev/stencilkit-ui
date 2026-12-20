@@ -214,6 +214,31 @@ try{
  await slate.evaluate(e=>{e.value=7;e.disabled=true})
  assert.equal(await nextTake.isDisabled(),true)
  assert.equal(await slate.getAttribute('data-events'),'3')
+ const sweep=control('signal-sweep')
+ const range=sweep.getByRole('slider',{name:'Frequency'})
+ await range.press('Home')
+ await value('signal-sweep',88)
+ const dial=sweep.locator('svg')
+ const box=await dial.boundingBox()
+ const dialPoint=(x,y)=>[box.x+x*box.width/640,box.y+y*box.height/309]
+ await page.mouse.move(...dialPoint(112,147))
+ await page.mouse.down()
+ await page.mouse.move(...dialPoint(253,147),{steps:5})
+ assert.equal(await sweep.evaluate(e=>e.value),88)
+ assert.equal(await range.inputValue(),'104.7')
+ await page.mouse.up()
+ await value('signal-sweep',104.7)
+ await sweep.evaluate(e=>{
+  e.addEventListener('change',()=>e.dataset.cancelChanges=String(Number(e.dataset.cancelChanges||0)+1))
+  e.shadowRoot.querySelector('.knob').addEventListener('pointerdown',p=>e.dataset.pointerId=String(p.pointerId),{once:true})
+ })
+ await page.mouse.move(...dialPoint(112,147))
+ await page.mouse.down()
+ assert.equal(await range.inputValue(),'91.3')
+ await sweep.evaluate(e=>e.shadowRoot.querySelector('.knob').dispatchEvent(new PointerEvent('pointercancel',{pointerId:Number(e.dataset.pointerId)})))
+ await page.mouse.up()
+ assert.equal(await range.inputValue(),'104.7')
+ assert.equal(await sweep.getAttribute('data-cancel-changes'),null)
  await check()
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:320,height:630})
@@ -224,10 +249,10 @@ try{
   await check()
   await checkLettering()
  }
- for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button']]){
+ for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button'],['signal-sweep','slider']]){
   await page.goto(new URL('../'+slug+'/',gallery).href)
   assert.ok(await control(slug).getByRole(role).first().isVisible())
   await check()
  }
- console.log('16 demos and gallery passed')
+ console.log('17 demos and gallery passed')
 }finally{await browser.close()}
