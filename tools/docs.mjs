@@ -12,7 +12,12 @@ const companions=[
  {id:'monitor-mix',name:'Monitor Mix',hint:'Set the monitor return level.',motion:'A worn fader moves the printed tick and twenty-segment return meter.'},
  {id:"needle-gauge",name:"Needle Gauge",hint:"Inspect the signal and hold its highest level.",motion:"The black needle settles while a red witness remembers the peak.",preset:" level=\"38\" demo"},
  {id:"booth-latch",name:"Booth Latch",hint:"Open or secure the booth.",motion:"A brass tongue catches in its keeper and turns the striped status flag."},
- {id:"recording-armer",name:"Recording Armer",hint:"Lift the guard before arming the deck.",motion:"The guard clears the lever, then a red flag overshoots and seats."}
+ {id:"recording-armer",name:"Recording Armer",hint:"Lift the guard before arming the deck.",motion:"The guard clears the lever, then a red flag overshoots and seats."},
+ {id:"channel-strip",name:"Channel Strip",hint:"Choose which source to preview.",motion:"Printed strips trade places behind one clip window."},
+ {id:"tape-speed",name:"Tape Speed",hint:"Set the deck transport speed.",motion:"Reels pull the tape through a short burst then brake and settle."},
+ {id:"dubbing-pair",name:"Dubbing Pair",hint:"Link or separate the two dubbing heads.",motion:"Two bridge halves join across a seam with contact and rebound."},
+ {id:"cartridge-cradle",name:"Cartridge Cradle",hint:"Seat a cartridge in the station deck.",motion:"The cartridge follows a guide and finds a spring notch."},
+ {id:"line-check",name:"Line Check",hint:"Mark the ready lines on the call sheet.",motion:"Individual punch heads contact, print, and rewind."}
 ]
 const count=specs.length+companions.length
 const summary='Interactive radio-studio controls with standalone JavaScript demos, tactile artwork and optional sound.'
