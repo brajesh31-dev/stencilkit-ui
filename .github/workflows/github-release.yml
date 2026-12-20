@@ -1,0 +1,91 @@
+name: Release audited media-free StencilKit sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/stencilkit-download-release.json']
+  workflow_dispatch:
+    inputs:
+      verified_ref:
+        description: "Exact tested main commit SHA"
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: stencilkit-media-free-downloads
+  cancel-in-progress: false
+jobs:
+  downloads:
+    if: github.repository == 'brajesh31-dev/stencilkit-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      TAG: media-free-v1.0.0
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Require the exact verified, current proposal
+        env:
+          VERIFIED_REF: ${{ inputs.verified_ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            [[ "$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")" == '.github/stencilkit-download-release.json' ]]
+            VERIFIED_REF="$(jq -er 'select(.scope=="media-free" and .channel=="github-release" and .version=="1.0.0").verified_ref' .github/stencilkit-download-release.json)"
+            [[ "$(git rev-parse "$GITHUB_SHA^")" == "$VERIFIED_REF" ]]
+          else
+            [[ "$GITHUB_SHA" == "$VERIFIED_REF" ]]
+          fi
+          [[ "$VERIFIED_REF" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$GITHUB_SHA" == "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" ]]
+          gh api -X GET "repos/$GITHUB_REPOSITORY/actions/runs" -f "head_sha=$VERIFIED_REF" -F per_page=50 > "$RUNNER_TEMP/stencilkit-runs.json"
+          jq -e --arg sha "$VERIFIED_REF" '([.workflow_runs[] | select(.head_sha==$sha and .head_branch=="main" and .conclusion=="success") | .name] | unique) as $n | ($n | index("Verify StencilKit UI")) != null and ($n | index("Deploy StencilKit UI")) != null' "$RUNNER_TEMP/stencilkit-runs.json"
+      - name: Build and inspect package archives and clean source tag candidate
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/stencilkit-downloads"
+          node tools/pack.mjs "$dir"
+          node tools/check-packed.mjs "$dir"
+          node tools/package-source.mjs "$dir"
+          bash tools/clean-tag-draft.sh build-only "$dir" "$GITHUB_WORKSPACE"
+          (cd "$dir" && sha256sum *.tgz *.zip pack-manifest.json > SHA256SUMS)
+      - name: Push only the audited source snapshot tag
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/stencilkit-downloads"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists; do not overwrite it. Inspect the existing release."; exit 1
+          fi
+          gh auth setup-git
+          git fetch "$dir/stencilkit-media-free-source.bundle" "refs/tags/$TAG:refs/tags/$TAG"
+          git push origin "refs/tags/$TAG:refs/tags/$TAG"
+          gh api "repos/$GITHUB_REPOSITORY/zipball/$TAG" >"$dir/automatic-source.zip"
+          python3 - "$dir/automatic-source.zip" "$dir/stencilkit-$TAG.zip" <<'PY'
+          import sys,zipfile
+          def files(path):
+              with zipfile.ZipFile(path) as z:
+                  assert z.testzip() is None
+                  filenames=[n for n in z.namelist() if not n.endswith('/')]
+                  assert len(filenames)==len(set(filenames))
+                  return {n.split('/',1)[1]:z.read(n) for n in filenames}
+          assert files(sys.argv[1])==files(sys.argv[2]),"GitHub source zip differs from the audited source"
+          PY
+      - name: Publish the scoped GitHub Release and verify attachment count
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/stencilkit-downloads"
+          cat >"$dir/NOTES.md" <<'NOTES'
+          This release contains 17 original browser controls (15 additions plus On Air and Cue Light), with one umbrella archive and 17 standalone archives. The current gallery has 29 controls. The original 12 media-bearing bundles are not included in this release or its automatic source archive.
+          
+          Extract the source ZIP and run a local static web server to use the demos without a package manager, or install one of the supplied tarballs. Verify the archive against SHA256SUMS. This is a GitHub Release, not an npmjs publication.
+          NOTES
+          (cd "$dir" && sha256sum -c SHA256SUMS)
+          gh release create "$TAG" "$dir/"*.tgz "$dir/stencilkit-$TAG.zip" "$dir/pack-manifest.json" "$dir/SHA256SUMS" --repo "$GITHUB_REPOSITORY" --verify-tag --title "StencilKit UI: media-free v1.0.0" --notes-file "$dir/NOTES.md"
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets|length')" = 21
