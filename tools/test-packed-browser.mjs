@@ -48,6 +48,14 @@ try{
  const url='http://127.0.0.1:'+server.address().port
  browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{})
  const page=await browser.newPage({reducedMotion:'reduce'})
+ if(full)await page.addInitScript(()=>{
+  window.stencilkitAudioStarts=[]
+  const original=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(...args){
+   window.stencilkitAudioStarts.push(this.buffer?.length??0)
+   return original.apply(this,args)
+  }
+ })
  const errors=[]
  const external=[]
  page.on('request',r=>{if(!r.url().startsWith(url)&&!r.url().startsWith('data:'))external.push(r.url())})
@@ -60,6 +68,22 @@ try{
   assert.equal((await page.goto(url+'/single/'+name)).status(),200)
   await ready(name)
   assert.deepEqual(await page.evaluate(names=>names.filter(part=>customElements.get('stencilkit-ui-'+part)),parts),[name])
+ }
+ if(full){
+  await page.goto(url+'/single/mute')
+  await ready('mute')
+  const mute=page.locator('stencilkit-ui-mute')
+  await mute.locator('button').first().click()
+  assert.equal(await mute.evaluate(el=>el.value),true)
+  await page.waitForFunction(()=>window.stencilkitAudioStarts.some(n=>n>32))
+  await mute.locator('button').first().press('Space')
+  assert.equal(await mute.evaluate(el=>el.value),false)
+  await page.goto(url+'/single/queue')
+  await ready('queue')
+  const queue=page.locator('stencilkit-ui-queue')
+  const track=queue.locator('.songHit0')
+  for(const key of ['Space','ArrowDown','Enter'])await track.press(key)
+  assert.deepEqual(await queue.evaluate(el=>el.value),[1,0,2])
  }
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
