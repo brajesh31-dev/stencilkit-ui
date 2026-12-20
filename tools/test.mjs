@@ -172,6 +172,29 @@ try{
  assert.equal(await cue.getByRole('radio',{name:/Standby/i}).isChecked(),true)
  await cue.getByRole('radio',{name:/Standby/i}).press('ArrowRight')
  await value('cue-light','ready')
+ const patch=control('patch-bay')
+ const booth=patch.getByRole('radio',{name:'Booth',exact:true})
+ const desk=patch.getByRole('radio',{name:'Desk',exact:true})
+ const ret=patch.getByRole('radio',{name:'Return',exact:true})
+ assert.equal(await booth.isChecked(),true)
+ await patch.evaluate(el=>{el.addEventListener('change',e=>{el.dataset.changes=String(Number(el.dataset.changes||0)+1);el.dataset.last=e.detail.value})})
+ await booth.press('ArrowRight')
+ await value('patch-bay','desk')
+ assert.equal(await desk.isChecked(),true)
+ assert.equal(await patch.getAttribute('data-changes'),'1')
+ await ret.tap()
+ await value('patch-bay','return')
+ assert.equal(await patch.getAttribute('data-last'),'return')
+ assert.equal(await patch.getAttribute('data-changes'),'2')
+ await page.waitForFunction(()=>document.querySelector('stencilkit-ui-patch-bay')?.shadowRoot.querySelector('.plug').getAttribute('transform')==='translate(520 144) rotate(0)')
+ const patchBox=await patch.locator('svg').boundingBox()
+ await page.mouse.click(patchBox.x+patchBox.width*120/640,patchBox.y+patchBox.height*110/295)
+ await value('patch-bay','booth')
+ assert.equal(await patch.getAttribute('data-changes'),'3')
+ await patch.evaluate(el=>{el.value='desk';el.disabled=true})
+ assert.equal(await ret.isDisabled(),true)
+ assert.equal(await patch.getAttribute('data-changes'),'3')
+
  await check()
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:320,height:630})
@@ -182,10 +205,10 @@ try{
   await check()
   await checkLettering()
  }
- for(const [slug,role] of [['on-air','button'],['cue-light','radio']]){
+ for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio']]){
   await page.goto(new URL('../'+slug+'/',gallery).href)
   assert.ok(await control(slug).getByRole(role).first().isVisible())
   await check()
  }
- console.log('14 demos and gallery passed')
+ console.log('15 demos and gallery passed')
 }finally{await browser.close()}
