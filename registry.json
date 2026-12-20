@@ -410,6 +410,96 @@
           "target": "~/public/stencilkit-ui/recording-armer.js"
         }
       ]
+    },
+    {
+      "name": "channel-strip",
+      "type": "registry:file",
+      "title": "Channel Strip",
+      "description": "Choose which source to preview. Printed strips trade places behind one clip window.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "channel-strip",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "channel-strip/channel-strip.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/channel-strip.js"
+        }
+      ]
+    },
+    {
+      "name": "tape-speed",
+      "type": "registry:file",
+      "title": "Tape Speed",
+      "description": "Set the deck transport speed. Reels pull the tape through a short burst then brake and settle.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "tape-speed",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "tape-speed/tape-speed.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/tape-speed.js"
+        }
+      ]
+    },
+    {
+      "name": "dubbing-pair",
+      "type": "registry:file",
+      "title": "Dubbing Pair",
+      "description": "Link or separate the two dubbing heads. Two bridge halves join across a seam with contact and rebound.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "dubbing-pair",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "dubbing-pair/dubbing-pair.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/dubbing-pair.js"
+        }
+      ]
+    },
+    {
+      "name": "cartridge-cradle",
+      "type": "registry:file",
+      "title": "Cartridge Cradle",
+      "description": "Seat a cartridge in the station deck. The cartridge follows a guide and finds a spring notch.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "cartridge-cradle",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "cartridge-cradle/cartridge-cradle.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/cartridge-cradle.js"
+        }
+      ]
+    },
+    {
+      "name": "line-check",
+      "type": "registry:file",
+      "title": "Line Check",
+      "description": "Mark the ready lines on the call sheet. Individual punch heads contact, print, and rewind.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "line-check",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "line-check/line-check.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/line-check.js"
+        }
+      ]
     }
   ]
 }
