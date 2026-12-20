@@ -7,7 +7,9 @@ const companions=[
  {id:'cue-light',name:'Cue Light',hint:'Signal Standby, Ready or Go to the studio.',motion:'The cue changes with native radio-button keyboard controls.'},
  {id:'patch-bay',name:'Patch Bay',hint:'Route a signal to Booth, Desk, or Return.',motion:'The plug lifts out, crosses, seats and leaves the cable to settle.'},
  {id:'take-slate',name:'Take Slate',hint:'Log the next or previous take.',motion:'A clapper hinge strikes as a new printed number seats behind a cutout.'},
- {id:'signal-sweep',name:'Signal Sweep',hint:'Tune the studio frequency with an FM dial.',motion:'The red needle follows the hand and settles at the ink tick.'}
+ {id:'signal-sweep',name:'Signal Sweep',hint:'Tune the studio frequency with an FM dial.',motion:'The red needle follows the hand and settles at the ink tick.'},
+ {id:'splice-mark',name:'Splice Mark',hint:'Set an edit cue on a strip of tape.',motion:'The cutter drops, rebounds and leaves a mark at the committed cue.'},
+ {id:'monitor-mix',name:'Monitor Mix',hint:'Set the monitor return level.',motion:'A worn fader moves the printed tick and twenty-segment return meter.'}
 ]
 const count=specs.length+companions.length
 const summary='Interactive radio-studio controls with standalone JavaScript demos, tactile artwork and optional sound.'
