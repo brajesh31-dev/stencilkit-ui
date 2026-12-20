@@ -1,6 +1,6 @@
 # StencilKit UI
 
-**A pirate radio station, built one web control at a time.** Ink, paper, portraits, and sound turn ordinary actions into something you can see and hear. The original collection has twelve standalone vanilla JavaScript custom elements, each with a live demo and a guide.
+**A pirate radio station, built one web control at a time.** Ink, paper, portraits, and sound turn ordinary actions into something you can see and hear. The gallery contains 29 standalone vanilla JavaScript custom elements. Each has a directly playable card, a standalone demo, and its own guide.
 
 [🎛️ Live gallery](https://brajesh31-dev.github.io/stencilkit-ui/) · [📦 Registry](registry.json) · [🎨 Making of](making-of/) · [🧰 Authoring guide](skills/stencilkit-ui/SKILL.md)
 
@@ -19,24 +19,30 @@
 
 **Try a control:** Open the [gallery](https://brajesh31-dev.github.io/stencilkit-ui/) and interact with it directly. Each card opens an individual demo. Add `?embed=1` to an individual demo URL to hide its page controls.
 
-**Integrate a control:** See its linked guide for the classic script path, shadcn registry command, keyboard controls, and event values. For example, serve the released Save script from your own `public/stencilkit-ui/` directory:
+**Integrate a control:** See its linked guide for the classic script path, shadcn registry command, keyboard controls, and event values. For example, serve the original On Air script from your own `public/stencilkit-ui/` directory:
 
 ```html
-<script src="/stencilkit-ui/save.js" defer></script>
-<stencilkit-ui-save></stencilkit-ui-save>
-<p id="save-status" role="status"></p>
+<script src="/stencilkit-ui/on-air.js" defer></script>
+<stencilkit-ui-on-air></stencilkit-ui-on-air>
+<p id="air-status" role="status"></p>
 
 <script>
-  const save = document.querySelector('stencilkit-ui-save');
-  const status = document.querySelector('#save-status');
+  const air = document.querySelector('stencilkit-ui-on-air');
+  const status = document.querySelector('#air-status');
 
-  save.addEventListener('change', ({ detail }) => {
-    status.textContent = detail.value ? 'Saved for later.' : 'Removed from saved items.';
+  air.addEventListener('change', ({ detail }) => {
+    status.textContent = detail.value ? 'Studio is on air.' : 'Studio is off air.';
   });
 </script>
 ```
 
-All fourteen controls expose their current in-page state through `.value` and a bubbling `change` event with `detail.value`. They do not automatically submit forms or persist settings to your application. For media and permissions, check the component guide before embedding or redistributing a bundle.
+Controls expose their in-page state through `.value` and report user changes with `change.detail.value`. Component guides document which controls also emit preview, elapsed, or other events. They do not automatically submit forms or persist settings to your application. For media and permissions, check the component guide before embedding or redistributing a bundle.
+
+### Studio expansion
+
+Fifteen new controls follow the original station’s paper, mechanical, and ink-register motion. A committed state remains readable without animation. See [choreography and timings](docs/CHOREOGRAPHY.md) and the [packaging guide](docs/PACKAGING.md) for the current media-free scope.
+
+![Live screenshots of Patch Bay, Take Slate, Needle Gauge, and Broadcast Slate](docs/studio-expansion.jpg)
 
 ## Component directory
 
@@ -56,6 +62,21 @@ All fourteen controls expose their current in-page state through `.value` and a 
 | [Theme](theme/) | Night Shift | Flip a day/night switch and read its state. |
 | [On Air](on-air/) | On Air | Switch a studio indicator between off air and live. |
 | [Cue Light](cue-light/) | Cue Light | Pick Standby, Ready, or Go. |
+| [Patch Bay](patch-bay/) | Patch Bay | Route Booth, Desk, or Return with a keyed plug. |
+| [Take Slate](take-slate/) | Take Slate | Advance the take with a clapper hinge and paper number. |
+| [Signal Sweep](signal-sweep/) | Signal Sweep | Turn the dial and commit an FM value. |
+| [Splice Mark](splice-mark/) | Splice Mark | Drag a tape cue and commit it on release. |
+| [Monitor Mix](monitor-mix/) | Monitor Mix | Adjust a fader and watch the return meter. |
+| [Needle Gauge](needle-gauge/) | Needle Gauge | Track a signal and retain its peak. |
+| [Booth Latch](booth-latch/) | Booth Latch | Seat or retract a mechanical lock. |
+| [Recording Armer](recording-armer/) | Recording Armer | Open the guard, then arm or disarm. |
+| [Channel Strip](channel-strip/) | Channel Strip | Choose which printed source to preview. |
+| [Tape Speed](tape-speed/) | Tape Speed | Switch three speeds with reel acceleration and braking. |
+| [Dubbing Pair](dubbing-pair/) | Dubbing Pair | Join or separate two deck heads. |
+| [Cartridge Cradle](cartridge-cradle/) | Cartridge Cradle | Insert or remove a labeled cartridge. |
+| [Line Check](line-check/) | Line Check | Punch or restore three independent signal rows. |
+| [Dead Air Timer](dead-air-timer/) | Dead Air Timer | Start, pause, or reset a tape countdown. |
+| [Broadcast Slate](broadcast-slate/) | Broadcast Slate | Print the selected Preview, Air, or Cut slate. |
 
 | ☀️ Day | 🌙 Night |
 | --- | --- |
