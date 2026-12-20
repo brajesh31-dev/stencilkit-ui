@@ -356,6 +356,60 @@
           "target": "~/public/stencilkit-ui/monitor-mix.js"
         }
       ]
+    },
+    {
+      "name": "needle-gauge",
+      "type": "registry:file",
+      "title": "Needle Gauge",
+      "description": "Inspect the signal and hold its highest level. The black needle settles while a red witness remembers the peak.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "needle-gauge",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "needle-gauge/needle-gauge.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/needle-gauge.js"
+        }
+      ]
+    },
+    {
+      "name": "booth-latch",
+      "type": "registry:file",
+      "title": "Booth Latch",
+      "description": "Open or secure the booth. A brass tongue catches in its keeper and turns the striped status flag.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "booth-latch",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "booth-latch/booth-latch.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/booth-latch.js"
+        }
+      ]
+    },
+    {
+      "name": "recording-armer",
+      "type": "registry:file",
+      "title": "Recording Armer",
+      "description": "Lift the guard before arming the deck. The guard clears the lever, then a red flag overshoots and seats.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "recording-armer",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "recording-armer/recording-armer.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/recording-armer.js"
+        }
+      ]
     }
   ]
 }
