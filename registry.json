@@ -266,6 +266,24 @@
           "target": "~/public/stencilkit-ui/cue-light.js"
         }
       ]
+    },
+    {
+      "name": "patch-bay",
+      "type": "registry:file",
+      "title": "Patch Bay",
+      "description": "Route a signal to Booth, Desk, or Return. The plug lifts out, crosses, seats and leaves the cable to settle.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "patch-bay",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "patch-bay/patch-bay.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/patch-bay.js"
+        }
+      ]
     }
   ]
 }
