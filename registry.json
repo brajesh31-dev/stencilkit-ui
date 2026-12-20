@@ -320,6 +320,42 @@
           "target": "~/public/stencilkit-ui/signal-sweep.js"
         }
       ]
+    },
+    {
+      "name": "splice-mark",
+      "type": "registry:file",
+      "title": "Splice Mark",
+      "description": "Set an edit cue on a strip of tape. The cutter drops, rebounds and leaves a mark at the committed cue.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "splice-mark",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "splice-mark/splice-mark.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/splice-mark.js"
+        }
+      ]
+    },
+    {
+      "name": "monitor-mix",
+      "type": "registry:file",
+      "title": "Monitor Mix",
+      "description": "Set the monitor return level. A worn fader moves the printed tick and twenty-segment return meter.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "monitor-mix",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "monitor-mix/monitor-mix.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/monitor-mix.js"
+        }
+      ]
     }
   ]
 }
