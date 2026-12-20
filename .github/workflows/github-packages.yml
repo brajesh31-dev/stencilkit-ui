@@ -1,0 +1,56 @@
+name: Publish media-free StencilKit packages to GitHub
+on:
+  push:
+    branches: [main]
+    paths: ['.github/stencilkit-github-release.json']
+  workflow_dispatch:
+    inputs:
+      verified_ref:
+        description: "Exact tested main commit SHA"
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  packages: write
+concurrency:
+  group: stencilkit-media-free-package-release
+  cancel-in-progress: false
+jobs:
+  github-packages:
+    if: github.repository == 'brajesh31-dev/stencilkit-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Require exact published Pages and green CI for this main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_REF: ${{ inputs.verified_ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            [[ "$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")" == '.github/stencilkit-github-release.json' ]]
+            VERIFIED_REF="$(jq -er 'select(.scope=="media-free" and .channel=="github-packages" and .version=="1.0.0").verified_ref' .github/stencilkit-github-release.json)"
+            [[ "$(git rev-parse "$GITHUB_SHA^")" == "$VERIFIED_REF" ]]
+          else
+            [[ "$GITHUB_SHA" == "$VERIFIED_REF" ]]
+          fi
+          [[ "$VERIFIED_REF" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$GITHUB_SHA" == "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" ]]
+          gh api -X GET "repos/$GITHUB_REPOSITORY/actions/runs" -f "head_sha=$VERIFIED_REF" -F per_page=50 > "$RUNNER_TEMP/stencilkit-runs.json"
+          jq -e --arg sha "$VERIFIED_REF" '([.workflow_runs[] | select(.head_sha==$sha and .head_branch=="main" and .conclusion=="success") | .name] | unique) as $n | ($n | index("Verify StencilKit UI")) != null and ($n | index("Deploy StencilKit UI")) != null' "$RUNNER_TEMP/stencilkit-runs.json"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@brajesh31-dev'
+      - name: Rebuild the exact allowlisted artifacts and test a fresh install
+        run: npm run pack:verify && node tools/check-packed.mjs
+      - name: Publish only new exact versions to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: node tools/publish-github-packages.mjs
