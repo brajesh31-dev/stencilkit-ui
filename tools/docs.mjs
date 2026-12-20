@@ -9,7 +9,10 @@ const companions=[
  {id:'take-slate',name:'Take Slate',hint:'Log the next or previous take.',motion:'A clapper hinge strikes as a new printed number seats behind a cutout.'},
  {id:'signal-sweep',name:'Signal Sweep',hint:'Tune the studio frequency with an FM dial.',motion:'The red needle follows the hand and settles at the ink tick.'},
  {id:'splice-mark',name:'Splice Mark',hint:'Set an edit cue on a strip of tape.',motion:'The cutter drops, rebounds and leaves a mark at the committed cue.'},
- {id:'monitor-mix',name:'Monitor Mix',hint:'Set the monitor return level.',motion:'A worn fader moves the printed tick and twenty-segment return meter.'}
+ {id:'monitor-mix',name:'Monitor Mix',hint:'Set the monitor return level.',motion:'A worn fader moves the printed tick and twenty-segment return meter.'},
+ {id:"needle-gauge",name:"Needle Gauge",hint:"Inspect the signal and hold its highest level.",motion:"The black needle settles while a red witness remembers the peak.",preset:" level=\"38\" demo"},
+ {id:"booth-latch",name:"Booth Latch",hint:"Open or secure the booth.",motion:"A brass tongue catches in its keeper and turns the striped status flag."},
+ {id:"recording-armer",name:"Recording Armer",hint:"Lift the guard before arming the deck.",motion:"The guard clears the lever, then a red flag overshoots and seats."}
 ]
 const count=specs.length+companions.length
 const summary='Interactive radio-studio controls with standalone JavaScript demos, tactile artwork and optional sound.'
@@ -63,12 +66,12 @@ ${script}\n${foot}`)
  items.push({name:id,type:'registry:file',title:name,description:hint+' '+motion,author:'Brajesh Kumar <https://github.com/brajesh31-dev>',categories:[id,'animation'],files:[{path:file,type:'registry:file',target:'~/public/stencilkit-ui/'+id+'.js'}],docs})
  toc.push('- ['+name+']('+repo+'/tree/main/'+id+') — '+hint+' '+docs)
 }
-for(const [index,{id,name,hint,motion}] of companions.entries()){
+for(const [index,{id,name,hint,motion,preset=''}] of companions.entries()){
  const file=id+'/'+id+'.js'
  const tag='stencilkit-ui-'+id
  const install='npx shadcn add brajesh31-dev/stencilkit-ui/'+id
  cards.push(`<article id="${id}" data-preview-src="../${file}">
-  <div class="stage"><${tag}></${tag}></div>
+  <div class="stage"><${tag}${preset}></${tag}></div>
   <div class="info"><h2><a href="../${id}/"><em>${specs.length+index+1}</em> ${name}</a></h2>
   <p>${hint}</p><div class="actions"><button data-copy="${install}">Copy install</button></div></div>
  </article>`)
