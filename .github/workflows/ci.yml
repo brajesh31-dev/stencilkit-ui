@@ -32,6 +32,8 @@ jobs:
           git diff --exit-code -- .
       - name: Pack and inspect the media-free release candidates
         run: npm run pack:verify && node tools/check-packed.mjs
+      - name: Build and inspect the media-free source archive
+        run: node tools/package-source.mjs
       - name: Retain the verified package candidates
         uses: actions/upload-artifact@v7
         with:
@@ -39,6 +41,7 @@ jobs:
           path: |
             dist/packages/*.tgz
             dist/packages/pack-manifest.json
+            dist/packages/stencilkit-media-free-*.zip
           if-no-files-found: error
       - name: Install pinned Chromium
         run: npx --no-install playwright-core install --with-deps chromium
