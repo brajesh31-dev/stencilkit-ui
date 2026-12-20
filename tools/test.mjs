@@ -194,7 +194,26 @@ try{
  await patch.evaluate(el=>{el.value='desk';el.disabled=true})
  assert.equal(await ret.isDisabled(),true)
  assert.equal(await patch.getAttribute('data-changes'),'3')
-
+ const slate=control('take-slate')
+ const nextTake=slate.getByRole('button',{name:'Next take'})
+ const prevTake=slate.getByRole('button',{name:'Previous take'})
+ assert.equal(await slate.evaluate(e=>e.value),1)
+ await slate.evaluate(e=>e.addEventListener('change',event=>{
+  e.dataset.events=String(Number(e.dataset.events||0)+1)
+  e.dataset.last=String(event.detail.value)
+ }))
+ await nextTake.tap()
+ await value('take-slate',2)
+ await prevTake.press('ArrowLeft')
+ await value('take-slate',1)
+ await nextTake.press('End')
+ await value('take-slate',99)
+ assert.equal(await nextTake.getAttribute('aria-disabled'),'true')
+ assert.equal(await slate.getAttribute('data-events'),'3')
+ assert.equal(await slate.getAttribute('data-last'),'99')
+ await slate.evaluate(e=>{e.value=7;e.disabled=true})
+ assert.equal(await nextTake.isDisabled(),true)
+ assert.equal(await slate.getAttribute('data-events'),'3')
  await check()
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:320,height:630})
@@ -205,10 +224,10 @@ try{
   await check()
   await checkLettering()
  }
- for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio']]){
+ for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button']]){
   await page.goto(new URL('../'+slug+'/',gallery).href)
   assert.ok(await control(slug).getByRole(role).first().isVisible())
   await check()
  }
- console.log('15 demos and gallery passed')
+ console.log('16 demos and gallery passed')
 }finally{await browser.close()}
