@@ -1,0 +1,92 @@
+[
+  {
+    "branch": "add-deck-companions",
+    "sha": "0136e00701e9025893b152ab47f20d6728fb1f51",
+    "pr": 12,
+    "protected": false
+  },
+  {
+    "branch": "add-final-studio-controls",
+    "sha": "d06d883d94336d25411f65d135cf594e23847865",
+    "pr": 13,
+    "protected": false
+  },
+  {
+    "branch": "add-gauge-and-latches",
+    "sha": "731aa9cabb3dbfb5685613fcbb6e8509eb990c4c",
+    "pr": 11,
+    "protected": false
+  },
+  {
+    "branch": "add-patch-bay",
+    "sha": "9527462beb34e591104060fa43324e350820ed50",
+    "pr": 7,
+    "protected": false
+  },
+  {
+    "branch": "add-signal-sweep",
+    "sha": "edeb75492419c42b728ee785a0bafe3a99b38f6c",
+    "pr": 9,
+    "protected": false
+  },
+  {
+    "branch": "add-take-slate",
+    "sha": "7adb6423e12bbe7761a7973bc28283ef674b6a50",
+    "pr": 8,
+    "protected": false
+  },
+  {
+    "branch": "add-tape-and-meter",
+    "sha": "f81589633dbcb0c9564645c09511eb5c404f6de4",
+    "pr": 10,
+    "protected": false
+  },
+  {
+    "branch": "choreography-reference",
+    "sha": "45d94057d1a29c121560ca0816cbfdfd3594cb8f",
+    "pr": 6,
+    "protected": false
+  },
+  {
+    "branch": "distribution-checkpoint",
+    "sha": "d82edc0ae6b08fe4eb1896e7873e7490a7e67af7",
+    "pr": 5,
+    "protected": false
+  },
+  {
+    "branch": "original-audio-candidate",
+    "sha": "17f06ecbfcc48c549e8c667b1acead8212027433",
+    "pr": 4,
+    "protected": false
+  },
+  {
+    "branch": "release-compatibility",
+    "sha": "5bf6c01d5dc63e4033b825527abfa84044dc0cbe",
+    "pr": 3,
+    "protected": false
+  },
+  {
+    "branch": "release-delivery",
+    "sha": "713eaebd42e64c10e0bf00a88359fee6b905cd61",
+    "pr": 2,
+    "protected": false
+  },
+  {
+    "branch": "release-readiness",
+    "sha": "42f3f3030f44690b41fe0a365c9bfd6b7c792b5f",
+    "pr": 1,
+    "protected": false
+  },
+  {
+    "branch": "verified-media-free-distribution",
+    "sha": "f7c25cc38639c7438f1323fc9961681ad3b9977f",
+    "pr": 15,
+    "protected": false
+  },
+  {
+    "branch": "verify-studio-packages",
+    "sha": "7b62cfa0d519e597de6c0066519dc3c2ecf10a4b",
+    "pr": 14,
+    "protected": false
+  }
+]
