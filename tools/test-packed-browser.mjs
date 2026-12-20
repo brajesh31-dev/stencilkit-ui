@@ -5,9 +5,24 @@ import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {chromium} from 'playwright-core'
-import {scope,umbrella,parts,packageName,tarballName} from './package-scope.mjs'
+import {scope,umbrella,parts as mediaFree,packageName,tarballName as mediaFreeTarball} from './package-scope.mjs'
 
 const archives=resolve(process.argv[2]??'dist/packages')
+const full=process.argv[3]==='--full'
+const manifest=full?JSON.parse(await readFile(join(archives,'pack-manifest.json'),'utf8')):null
+const parts=full?manifest.slice(1).map(x=>x.name.slice((scope+'/stencilkit-').length)):mediaFree
+if(full){
+ assert.equal(parts.length,29)
+ assert.deepEqual(parts.filter(p=>mediaFree.includes(p)),mediaFree)
+ assert.equal(new Set(parts).size,29)
+ const fixtureJson=JSON.parse(await readFile(join(archives,'stencilkit-ui-v1.1.0','registry.json'),'utf8'))
+ assert.deepEqual(fixtureJson.items.map(o=>o.name.replace(/^stencilkit-ui-/, '')).sort(),[...parts].sort())
+ for(const row of manifest){
+  assert.equal(row.version,'1.1.0')
+  assert.match(row.filename,/^brajesh31-dev-stencilkit-[a-z-]+-1\.1\.0\.tgz$/)
+ }
+}
+const tarballName=full?name=>manifest.find(row=>row.name===scope+'/'+name).filename:mediaFreeTarball
 const temp=await mkdtemp(join(tmpdir(),'stencilkit-packed-browser-'))
 const fixture=(names,script)=>'<!doctype html><meta charset="utf-8">'+names.map(name=>'<stencilkit-ui-'+name+'></stencilkit-ui-'+name+'>').join('')+'<script type="module" src="'+script+'"></script>'
 const bodies=new Map([['/',fixture(parts,'/umbrella/index.js')]])
@@ -34,6 +49,8 @@ try{
  browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{})
  const page=await browser.newPage({reducedMotion:'reduce'})
  const errors=[]
+ const external=[]
+ page.on('request',r=>{if(!r.url().startsWith(url)&&!r.url().startsWith('data:'))external.push(r.url())})
  page.on('pageerror',e=>errors.push(e.message))
  const ready=name=>page.waitForFunction(name=>Boolean(document.querySelector('stencilkit-ui-'+name)?.shadowRoot&&customElements.get('stencilkit-ui-'+name)),name)
  await page.goto(url)
@@ -45,6 +62,7 @@ try{
   assert.deepEqual(await page.evaluate(names=>names.filter(part=>customElements.get('stencilkit-ui-'+part)),parts),[name])
  }
  assert.deepEqual(errors,[])
+ assert.deepEqual(external,[])
  console.log('Browser installed umbrella and '+parts.length+' isolated component archives.')
 }finally{
  await browser?.close()
