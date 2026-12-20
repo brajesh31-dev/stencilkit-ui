@@ -500,6 +500,42 @@
           "target": "~/public/stencilkit-ui/line-check.js"
         }
       ]
+    },
+    {
+      "name": "dead-air-timer",
+      "type": "registry:file",
+      "title": "Dead Air Timer",
+      "description": "Set, pause and reset a studio countdown. A red timing tape recedes under a fixed slot; the timer signals completion once.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "dead-air-timer",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "dead-air-timer/dead-air-timer.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/dead-air-timer.js"
+        }
+      ]
+    },
+    {
+      "name": "broadcast-slate",
+      "type": "registry:file",
+      "title": "Broadcast Slate",
+      "description": "Select Preview, Air, or Cut. A moving paper register and offset ink exchange beneath a roller.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "broadcast-slate",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "broadcast-slate/broadcast-slate.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/broadcast-slate.js"
+        }
+      ]
     }
   ]
 }
