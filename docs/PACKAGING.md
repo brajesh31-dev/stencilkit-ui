@@ -2,13 +2,9 @@
 
 ## What's in the media-free candidate
 
-| Install name | Entry |
-|---|---|
-| `@brajesh31-dev/stencilkit-ui` | Both rights-cleared studio controls, with separate subpath exports |
-| `@brajesh31-dev/stencilkit-on-air` | On Air only |
-| `@brajesh31-dev/stencilkit-cue-light` | Cue Light only |
+The umbrella `@brajesh31-dev/stencilkit-ui` includes 17 standalone controls. On Air and Cue Light are the two earlier companions; the 15 studio additions are separately installable too. See the [package allowlist](../tools/package-scope.mjs) for the exact slugs; each individual name is `@brajesh31-dev/stencilkit-<slug>`.
 
-These are release-candidate names, not a claim that the versions are published to npm. The original twelve demo bundles still work via the gallery, but are excluded from the package candidates until their embedded assets have a verified redistribution license. See the [asset notices](../THIRD_PARTY_NOTICES.md).
+These are release-candidate names, not a claim of npm or GitHub Packages availability. All 29 demos can stay in the existing gallery. The original twelve bundles are not in these 18 archives because redistribution of their embedded artwork has not been confirmed. See the [asset notices](../THIRD_PARTY_NOTICES.md).
 
 ## Build → inspect → install
 
@@ -16,9 +12,10 @@ These are release-candidate names, not a claim that the versions are published t
 npm ci --ignore-scripts
 npm run pack:verify
 node tools/check-packed.mjs
+node tools/test-packed-browser.mjs  # with Playwright Chromium installed
 ```
 
-The pack step checks the package identity, contents, license inclusion and declared entry points. The install step uses the three local tarballs in a new directory with networking and lifecycle scripts disabled, then resolves the umbrella and component entry points. No npm login is needed for either check. GitHub Actions retains the tested archives and a manifest containing their package integrity strings.
+The pack step checks the package identity, contents, license inclusion and declared entry points. The install step uses all eighteen local tarballs in a new directory with networking and lifecycle scripts disabled, then verifies fingerprints and resolves the umbrella and component entry points. The browser check loads the installed umbrella and tests each individual package in isolation to ensure it never registers unrelated controls. No npm login is needed for either check. GitHub Actions retains the tested archives and a manifest containing their package integrity strings.
 
 An installed module registers custom elements when executed in a browser. Import it in browser application code, not server-rendering code.
 
