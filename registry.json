@@ -284,6 +284,24 @@
           "target": "~/public/stencilkit-ui/patch-bay.js"
         }
       ]
+    },
+    {
+      "name": "take-slate",
+      "type": "registry:file",
+      "title": "Take Slate",
+      "description": "Log the next or previous take. A clapper hinge strikes as a new printed number seats behind a cutout.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "take-slate",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "take-slate/take-slate.js",
+          "type": "registry:file",
+          "target": "~/public/stencilkit-ui/take-slate.js"
+        }
+      ]
     }
   ]
 }
