@@ -9,6 +9,8 @@ concurrency: { group: pages, cancel-in-progress: true }
 
 jobs:
   deploy:
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -24,3 +26,40 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  smoke:
+    name: Verify deployed gallery and standalone control pages
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Match the deployed registry and resolve every demo
+        env:
+          SITE: ${{ needs.deploy.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${SITE%/}/"
+          test "$base" = 'https://brajesh31-dev.github.io/stencilkit-ui/'
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          fetch() { curl --fail --silent --show-error --connect-timeout 10 --max-time 30 --retry 4 --retry-all-errors "$1" -o "$2"; }
+          for attempt in 1 2 3 4 5; do
+            fetch "${base}registry.json?sha=$GITHUB_SHA" "$work/registry.json"
+            cmp -s registry.json "$work/registry.json" && break
+            sleep 3
+          done
+          cmp registry.json "$work/registry.json"
+          fetch "${base}gallery/?sha=$GITHUB_SHA" "$work/gallery.html"
+          node -e 'for(const x of require("./registry.json").items) {if(!/^[a-z][a-z-]+$/.test(x.name))process.exit(1);console.log(x.name)}' > "$work/items"
+          while IFS= read -r name; do
+            grep -Fq 'id="'"${name}"'"' "$work/gallery.html"
+            fetch "${base}${name}/?sha=$GITHUB_SHA" "$work/standalone.html"
+            grep -Fq "<stencilkit-ui-${name}" "$work/standalone.html"
+          done < "$work/items"
+          echo "Verified $(wc -l < "$work/items") deployed demos and the matching registry."
