@@ -17,7 +17,9 @@ const companions=[
  {id:"tape-speed",name:"Tape Speed",hint:"Set the deck transport speed.",motion:"Reels pull the tape through a short burst then brake and settle."},
  {id:"dubbing-pair",name:"Dubbing Pair",hint:"Link or separate the two dubbing heads.",motion:"Two bridge halves join across a seam with contact and rebound."},
  {id:"cartridge-cradle",name:"Cartridge Cradle",hint:"Seat a cartridge in the station deck.",motion:"The cartridge follows a guide and finds a spring notch."},
- {id:"line-check",name:"Line Check",hint:"Mark the ready lines on the call sheet.",motion:"Individual punch heads contact, print, and rewind."}
+ {id:"line-check",name:"Line Check",hint:"Mark the ready lines on the call sheet.",motion:"Individual punch heads contact, print, and rewind."},
+ {id:"dead-air-timer",name:"Dead Air Timer",hint:"Set, pause and reset a studio countdown.",motion:"A red timing tape recedes under a fixed slot; the timer signals completion once."},
+ {id:"broadcast-slate",name:"Broadcast Slate",hint:"Select Preview, Air, or Cut.",motion:"A moving paper register and offset ink exchange beneath a roller."}
 ]
 const count=specs.length+companions.length
 const summary='Interactive radio-studio controls with standalone JavaScript demos, tactile artwork and optional sound.'
