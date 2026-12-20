@@ -17,6 +17,8 @@
 
 ## Quick start
 
+[Media-free v1.0.0](https://github.com/brajesh31-dev/stencilkit-ui/releases/tag/media-free-v1.0.0) ships 17 standalone controls and an umbrella package. [Install options and package scope](docs/PACKAGING.md) distinguish GitHub Packages, public downloads, pinned CDN, and npm staging.
+
 **Try a control:** Open the [gallery](https://brajesh31-dev.github.io/stencilkit-ui/) and interact with it directly. Each card opens an individual demo. Add `?embed=1` to an individual demo URL to hide its page controls.
 
 **Integrate a control:** See its linked guide for the classic script path, shadcn registry command, keyboard controls, and event values. For example, serve the original On Air script from your own `public/stencilkit-ui/` directory:
