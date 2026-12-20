@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import {resolve,join} from 'node:path'
 import {spawnSync} from 'node:child_process'
-import {scope,umbrella,parts,version,packageName,tarballName} from './package-scope.mjs'
+import {scope,umbrella,parts as baseParts,version as baseVersion,packageName,tarballName as baseTarballName} from './package-scope.mjs'
+import {specs} from './spec.mjs'
 
 const registry='https://npm.pkg.github.com'
 const candidate=resolve(process.argv[2]??'dist/packages')
 const verified=JSON.parse(await readFile(join(candidate,'pack-manifest.json'),'utf8'))
+const full=process.argv[3]==='--full'
+const parts=full?[...baseParts,...specs.map(x=>x.id)]:baseParts
+const version=full?'1.1.0':baseVersion
+const tarballName=full?name=>scope.slice(1)+'-'+name+'-'+version+'.tgz':baseTarballName
 const names=[umbrella,...parts].map(packageName)
 assert.equal(process.env.GITHUB_REPOSITORY,'brajesh31-dev/stencilkit-ui')
 assert.equal(process.env.GITHUB_REF,'refs/heads/main')
@@ -32,6 +38,7 @@ const plan=verified.map(p=>[p,status(p)])
 for(const [p,s] of plan){
  console.log(p.name+'@'+p.version+': '+s)
  if(s==='missing'){
+  assert.equal('sha512-'+createHash('sha512').update(await readFile(join(candidate,p.filename))).digest('base64'),p.integrity)
   const r=npm(['publish',join(candidate,p.filename)])
   assert.equal(r.status,0,'GitHub registry publish did not complete for '+p.name)
   for(let i=0;i<4;i++){
