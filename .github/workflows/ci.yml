@@ -42,6 +42,8 @@ jobs:
           if-no-files-found: error
       - name: Install pinned Chromium
         run: npx --no-install playwright-core install --with-deps chromium
+      - name: Load installed packages in Chromium
+        run: node tools/test-packed-browser.mjs
       - name: Exercise the gallery and component demos
         run: |
           set -euo pipefail
