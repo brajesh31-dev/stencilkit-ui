@@ -5,7 +5,7 @@ The live site stays available while changes are validated. Existing controls and
 | Phase | Work | Exit check |
 |---|---|---|
 | 1. Baseline | Record the starting commit, build and measure the existing controls | Reproducible build and static checks |
-| 2. Components | Preserve the twelve controls; add on-air and cue-light companions; document stable APIs | Old and new demos work with keyboard, pointer and touch |
+| 2. Components | Preserve the original twelve, keep On Air and Cue Light, and add 15 studio companions | Old and new demos work with keyboard, pointer and touch |
 | 3. Performance | Defer off-screen heavy work and inventory media duplication | Record before/after startup bytes and prevent bundle regressions |
 | 4. Accessibility and safety | Reduced motion, names, focus, contrast, input and media handling; document asset rights | Interaction tests and explicit review of unresolved items |
 | 5. Docs and repository | README with images and diagrams, contribution, support, security, notices and change history | References resolve and instructions follow actual behavior |
@@ -31,8 +31,9 @@ flowchart LR
 
 ## Checkpoint
 
-- The original twelve standalone bundles remain intact; the gallery defers off-screen bundles. The release candidate covers On Air and Cue Light only.
-- The media-free packaging candidate includes two companions only; phase 8 is not complete for the original embedded-media bundle set.
+- The [gallery](https://brajesh31-dev.github.io/stencilkit-ui/) serves 29 controls, including all 15 studio additions. The original twelve media-bearing demos remain unchanged.
+- The [media-free GitHub Release](https://github.com/brajesh31-dev/stencilkit-ui/releases/tag/media-free-v1.0.0) and GitHub Packages contain 17 individual controls plus one umbrella archive. The automatic source ZIP matched the allowlisted standalone source. All 17 CDN files match their tagged source.
+- The npmjs staging run submitted all 18 exact v1.0.0 archives. It does not publish them. Separately, redistribution of the original artwork remains unresolved; those twelve demos are not in the packaged set.
 - Original baseline: `c9834bf`. Existing Pages builds and deploys through GitHub Actions.
 - Publish only after consumer checks and provenance checks. The npm owner retains final approval. Do not publish demo media just because the repository source code is MIT.
 - Keep the release notes and this checklist consistent with confirmed results. No release channel counts as verified until its artifact can be fetched or installed.
