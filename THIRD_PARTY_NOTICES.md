@@ -13,7 +13,8 @@ The [MIT license](LICENSE) covers the project software as stated in that file. I
 | --- | --- | --- |
 | Anton | [Font notice](fonts/anton-OFL.txt), [font file](fonts/anton.woff2) | Preserve the bundled SIL Open Font License and credit. |
 | Archivo Black | [Font notice](fonts/archivoblack-OFL.txt), [font file](fonts/archivo.woff2) | Preserve the bundled SIL Open Font License and credit. |
-| Station artwork | [Processed WebP sheets](assets/), [production notes](making-of/), and [prompts](making-of/prompts.md) | AI-assisted artwork is documented in the repository. Verify the rights needed for any new redistribution channel. |
+| Station artwork | [Processed WebP sheets](assets/), [production notes](making-of/), and [prompts](making-of/prompts.md) | Artwork by Brajesh Kumar, with its production method documented in the repository. Included in the full v1.1.0 release. |
+| Kenney download-edition cues | [UI Audio](https://kenney.nl/assets/ui-audio), CC0 1.0. See the original notice and per-sample source hashes in the v1.1.0 ZIP. | Only included in the new downloadable edition; not a change to live gallery audio. |
 | Synthesized cues | [Cue synthesis script](tools/synthesize.py), [remix script](tools/remix.py) | Check the lineage of each output. A remixed file can contain both synthesized material and external recordings. |
 | Sound-effect recordings | [Production notes](making-of/#put-the-sound-on-the-gesture) credit ElevenLabs | Preserve “SFX by elevenlabs.io” where used. Attribution alone is not a redistribution license. |
 
