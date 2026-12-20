@@ -24,3 +24,4 @@ Run npx shadcn add brajesh31-dev/stencilkit-ui/<slug> using the directory name a
 - [On Air](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/on-air) — Switch the studio broadcast lamp on or off. A visible status label follows the mechanical lamp.
 - [Cue Light](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/cue-light) — Signal Standby, Ready or Go to the studio. The cue changes with native radio-button keyboard controls.
 - [Patch Bay](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/patch-bay) — Route a signal to Booth, Desk, or Return. The plug lifts out, crosses, seats and leaves the cable to settle.
+- [Take Slate](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/take-slate) — Log the next or previous take. A clapper hinge strikes as a new printed number seats behind a cutout.
