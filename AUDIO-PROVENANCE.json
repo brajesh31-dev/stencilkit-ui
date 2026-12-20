@@ -1,0 +1,146 @@
+{
+  "author": "Kenney Vleugels",
+  "license": "CC0-1.0",
+  "source": "https://kenney.nl/assets/ui-audio",
+  "mirror": "https://github.com/Calinou/kenney-ui-audio/tree/8c3d81b9159d058c444f89d12d518276b0b09345",
+  "archive_sha256": "2f7e2036e35e983fd9459a805d25f96bb95d169edf07368d70253810abf13207",
+  "map": {
+    "open": {
+      "file": "switch2.wav",
+      "source_sha256": "b0f7b256b9baa6ff7558c2d7404d29754671939627b9ae27cc49b5d558721170",
+      "seconds": 0.29425
+    },
+    "flip": {
+      "file": "rollover1.wav",
+      "source_sha256": "97de1348d22990014d9b5da4a2dedb6a070b324bb5966f7b4819eafa616b4a0c",
+      "seconds": 0.18921875
+    },
+    "lock": {
+      "file": "switch12.wav",
+      "source_sha256": "266a9ea6596cfee50e2970ca047b4485802678aecf7a25e6b60feff9c4c523ee",
+      "seconds": 0.07575
+    },
+    "peek": {
+      "file": "rollover2.wav",
+      "source_sha256": "c0c10c006967920edbb29ca364099a42ad3459a823d75f18a90181ac36774bf2",
+      "seconds": 0.06428125
+    },
+    "hide": {
+      "file": "rollover4.wav",
+      "source_sha256": "7f00105fea3df85ae1b348152169e02485c8565ace881be5fc6f88d6282764c7",
+      "seconds": 0.15415625
+    },
+    "stamp": {
+      "file": "switch7.wav",
+      "source_sha256": "7da9853cf7ca16b5b136026d77cccfc667994d38c8c23af9ef0089e90bbf9fe0",
+      "seconds": 0.23440625
+    },
+    "pull": {
+      "file": "rollover6.wav",
+      "source_sha256": "83456798fb2dc81c3fa3eff7a02b4000210926d883b1710901bb89b639df3993",
+      "seconds": 0.2405
+    },
+    "mute": {
+      "file": "click4.wav",
+      "source_sha256": "0d80e2c82426316b140b0686e10f83924ef794e9a9dfe13aaaa794b18200b048",
+      "seconds": 0.04540625
+    },
+    "back": {
+      "file": "switch23.wav",
+      "source_sha256": "fa2a0d0315ff7dcec3a45889384bad09fa7e0561022015026600779e316e3a3c",
+      "seconds": 0.4586875
+    },
+    "forth": {
+      "file": "switch21.wav",
+      "source_sha256": "dbfb199e1ef3133be680dff6b6e4a5369fcd06cefd9c23bcc0305c52c4dfe08b",
+      "seconds": 0.40715625
+    },
+    "ring": {
+      "file": "rollover5.wav",
+      "source_sha256": "12da6d7c42d0e6bfcc04e68e5d61c6a8605fbb8c27f662abbf1d376a564ff114",
+      "seconds": 0.17934375
+    },
+    "tick": {
+      "file": "click5.wav",
+      "source_sha256": "8a6f69fef5d241794a98d0b71baf0c7f51743c9e54ee4dd010a0323a8edeca83",
+      "seconds": 0.03
+    },
+    "shred": {
+      "file": "switch33.wav",
+      "source_sha256": "0e201bfdc383d77a4bd971d366a7af355a9e3eea2ed7e8668a936b7e9f775f2b",
+      "seconds": 0.6
+    },
+    "wind": {
+      "file": "switch20.wav",
+      "source_sha256": "ec0651a79a3c3ff90d419ad2d1f05fb0eb7c901ce867a10e12070d93c2823122",
+      "seconds": 0.47925
+    },
+    "carbon": {
+      "file": "switch22.wav",
+      "source_sha256": "a981d6d2ada0dba21ae7680ff584514161fadb489b7ea8f8479c7804e0ecfadc",
+      "seconds": 0.406625
+    },
+    "saveVoice": {
+      "file": "switch5.wav",
+      "source_sha256": "824feeb7f534127a82dd41bffc63613b59a412940b173aad9e6165a904cb05b3",
+      "seconds": 0.30571875
+    },
+    "lift": {
+      "file": "mouseclick1.wav",
+      "source_sha256": "9f2a6efb18f36bcbae784af13f6f0edfaee99202acf6a830610b77b786c6004f",
+      "seconds": 0.087375
+    },
+    "slot": {
+      "file": "click2.wav",
+      "source_sha256": "a8b35cb35ff45738a9d7fe008490ad21a3ad30417dadd544a435d8b0ea84d841",
+      "seconds": 0.051875
+    },
+    "drop": {
+      "file": "switch4.wav",
+      "source_sha256": "83956adf4ac68a44a7ab6d7f69d03560a3e575fa1cc11431fe291f859f2178a9",
+      "seconds": 0.48975
+    },
+    "swipe": {
+      "file": "rollover3.wav",
+      "source_sha256": "f3a9e0cf97fd20c963d3793a42fc26a8f137b11d916cce1aca10b6419521eaa3",
+      "seconds": 0.07575
+    },
+    "shutter": {
+      "file": "switch16.wav",
+      "source_sha256": "f8c17ff7909677d8fe52617828dc057f62fd024603e6272c6f54baa968f5aa84",
+      "seconds": 0.3355625
+    },
+    "star": {
+      "file": "click3.wav",
+      "source_sha256": "8d0676a5bcbfedad3e65b7b73e93a044216d7f192c99a3a05caf21e2aa4a8dda",
+      "seconds": 0.0769375
+    },
+    "dim": {
+      "file": "switch18.wav",
+      "source_sha256": "16336985516a271bc95b5d33548f8db2272144062b4636546dfad6d7bc618d64",
+      "seconds": 0.582375
+    },
+    "wake": {
+      "file": "switch19.wav",
+      "source_sha256": "4356d4f81658715795fc1c8fa0348d457831c6ab4107228ba6fee73a17fb3d26",
+      "seconds": 0.348
+    },
+    "beat": {
+      "bpm": 90,
+      "sources": [
+        {
+          "file": "switch7.wav",
+          "source_sha256": "7da9853cf7ca16b5b136026d77cccfc667994d38c8c23af9ef0089e90bbf9fe0"
+        },
+        {
+          "file": "switch16.wav",
+          "source_sha256": "f8c17ff7909677d8fe52617828dc057f62fd024603e6272c6f54baa968f5aa84"
+        },
+        {
+          "file": "click4.wav",
+          "source_sha256": "0d80e2c82426316b140b0686e10f83924ef794e9a9dfe13aaaa794b18200b048"
+        }
+      ]
+    }
+  }
+}
