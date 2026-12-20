@@ -1,10 +1,34 @@
 # StencilKit package delivery
 
+## Full download edition v1.1.0
+
+[Download all 29 controls](https://github.com/brajesh31-dev/stencilkit-ui/releases/tag/v1.1.0), or pick a single tarball. The release ships a browser-ready source ZIP, a pinned component registry and checksums. It uses the original StencilKit artwork and CC0 Kenney replacement cues; it does not change the sounds in the existing live gallery.
+
+```sh
+# GitHub Packages (authenticated)
+npm i @brajesh31-dev/stencilkit-ui@1.1.0 --registry=https://npm.pkg.github.com
+# Example: one control
+npm i @brajesh31-dev/stencilkit-queue@1.1.0 --registry=https://npm.pkg.github.com
+```
+
+For a browser script or a shadcn registry install without GitHub Packages authentication, pin the release line:
+
+```html
+<script defer src="https://cdn.jsdelivr.net/gh/brajesh31-dev/stencilkit-ui@v1.1.0/queue/queue.js"></script>
+<stencilkit-ui-queue></stencilkit-ui-queue>
+```
+
+```sh
+npx shadcn add https://cdn.jsdelivr.net/gh/brajesh31-dev/stencilkit-ui@v1.1.0/queue.json
+```
+
+The public npm registry is separate; check the exact version on npm before relying on the shorter npm install command. While v1.1.0 is pending, v1.0.0 is available on npm and includes the media-free subset only.
+
 ## What’s in the media-free release
 
 The umbrella `@brajesh31-dev/stencilkit-ui` includes 17 standalone controls. On Air and Cue Light are the two earlier companions; the 15 studio additions are separately installable too. See the [package allowlist](../tools/package-scope.mjs) for the exact slugs; each individual name is `@brajesh31-dev/stencilkit-<slug>`.
 
-These packages are verified on [GitHub Packages](https://github.com/brajesh31-dev/stencilkit-ui/actions/runs/50563610967) and downloadable from the [public GitHub Release](https://github.com/brajesh31-dev/stencilkit-ui/releases/tag/media-free-v1.0.0). All 29 demos remain in the [live gallery](https://brajesh31-dev.github.io/stencilkit-ui/). The original twelve bundles are not in these 18 archives because redistribution of their embedded artwork has not been confirmed. See the [asset notices](../THIRD_PARTY_NOTICES.md).
+These packages are verified on [GitHub Packages](https://github.com/brajesh31-dev/stencilkit-ui/actions/runs/50563610967) and downloadable from the [public GitHub Release](https://github.com/brajesh31-dev/stencilkit-ui/releases/tag/media-free-v1.0.0). All 29 demos remain in the [live gallery](https://brajesh31-dev.github.io/stencilkit-ui/). The original twelve bundles are not in these 18 archives because v1.0.0 was intentionally built without their embedded media. See the [asset notices](../THIRD_PARTY_NOTICES.md).
 
 ## Install
 
@@ -14,7 +38,7 @@ Configure [GitHub Packages authentication](https://docs.github.com/en/packages/w
 npm i @brajesh31-dev/stencilkit-ui@1.0.0 --registry=https://npm.pkg.github.com
 ```
 
-For a public download without GitHub registry credentials, install the [release tarball](https://github.com/brajesh31-dev/stencilkit-ui/releases/download/media-free-v1.0.0/brajesh31-dev-stencilkit-ui-1.0.0.tgz) using `npm install <file.tgz>`. npmjs is separate: the v1.0.0 archives were staged for owner approval, not published by the staging job. The npmjs short command is `npm i @brajesh31-dev/stencilkit-ui` once the registry has the approved version.
+For a public download without GitHub registry credentials, install the [release tarball](https://github.com/brajesh31-dev/stencilkit-ui/releases/download/media-free-v1.0.0/brajesh31-dev-stencilkit-ui-1.0.0.tgz) using `npm install <file.tgz>`. npmjs is separate: v1.0.0 is live. Use `npm i @brajesh31-dev/stencilkit-ui@1.0.0` to pin the media-free version.
 
 ## Build → inspect → install
 
