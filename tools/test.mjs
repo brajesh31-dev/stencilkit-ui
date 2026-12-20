@@ -295,6 +295,24 @@ try{
  await guard.tap()
  assert.equal(await armer.evaluate(e=>e.value),true)
  assert.equal(await arm.isDisabled(),true)
+ const strip=control('channel-strip')
+ await strip.getByRole('radio',{name:'Voice',exact:true}).press('ArrowRight')
+ await value('channel-strip','music')
+ const speed=control('tape-speed')
+ await speed.getByRole('radio',{name:'7.5 ips',exact:true}).press('ArrowRight')
+ await value('tape-speed',15)
+ const dubbing=control('dubbing-pair')
+ await dubbing.getByRole('button',{name:'Link dubbing pair'}).press('Space')
+ await value('dubbing-pair',true)
+ const cartridge=control('cartridge-cradle')
+ await cartridge.getByRole('combobox',{name:'Cartridge'}).selectOption('bulletin')
+ await value('cartridge-cradle','bulletin')
+ const lines=control('line-check')
+ const deck=lines.getByRole('checkbox',{name:/deck return/i})
+ await deck.press('Space')
+ await value('line-check',['deck'])
+ await deck.press('Space')
+ await value('line-check',[])
  await check()
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:320,height:630})
@@ -305,10 +323,10 @@ try{
   await check()
   await checkLettering()
  }
- for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button'],['signal-sweep','slider'],['splice-mark','slider'],['monitor-mix','slider'],['needle-gauge','button'],['booth-latch','button'],['recording-armer','button']]){
+ for(const [slug,role] of [['on-air','button'],['cue-light','radio'],['patch-bay','radio'],['take-slate','button'],['signal-sweep','slider'],['splice-mark','slider'],['monitor-mix','slider'],['needle-gauge','button'],['booth-latch','button'],['recording-armer','button'],['channel-strip','radio'],['tape-speed','radio'],['dubbing-pair','button'],['cartridge-cradle','combobox'],['line-check','checkbox']]){
   await page.goto(new URL('../'+slug+'/',gallery).href)
   assert.ok(await control(slug).getByRole(role).first().isVisible())
   await check()
  }
- console.log('22 demos and gallery passed')
+ console.log('27 demos and gallery passed')
 }finally{await browser.close()}
