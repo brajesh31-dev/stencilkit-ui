@@ -4,7 +4,8 @@ const repo='https://github.com/brajesh31-dev/stencilkit-ui'
 const site='https://brajesh31-dev.github.io/stencilkit-ui/'
 const companions=[
  {id:'on-air',name:'On Air',hint:'Switch the studio broadcast lamp on or off.',motion:'A visible status label follows the mechanical lamp.'},
- {id:'cue-light',name:'Cue Light',hint:'Signal Standby, Ready or Go to the studio.',motion:'The cue changes with native radio-button keyboard controls.'}
+ {id:'cue-light',name:'Cue Light',hint:'Signal Standby, Ready or Go to the studio.',motion:'The cue changes with native radio-button keyboard controls.'},
+ {id:'patch-bay',name:'Patch Bay',hint:'Route a signal to Booth, Desk, or Return.',motion:'The plug lifts out, crosses, seats and leaves the cable to settle.'}
 ]
 const count=specs.length+companions.length
 const summary='Interactive radio-studio controls with standalone JavaScript demos, tactile artwork and optional sound.'
