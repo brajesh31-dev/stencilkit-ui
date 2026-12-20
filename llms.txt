@@ -36,3 +36,5 @@ Run npx shadcn add brajesh31-dev/stencilkit-ui/<slug> using the directory name a
 - [Dubbing Pair](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/dubbing-pair) — Link or separate the two dubbing heads. Two bridge halves join across a seam with contact and rebound.
 - [Cartridge Cradle](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/cartridge-cradle) — Seat a cartridge in the station deck. The cartridge follows a guide and finds a spring notch.
 - [Line Check](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/line-check) — Mark the ready lines on the call sheet. Individual punch heads contact, print, and rewind.
+- [Dead Air Timer](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/dead-air-timer) — Set, pause and reset a studio countdown. A red timing tape recedes under a fixed slot; the timer signals completion once.
+- [Broadcast Slate](https://github.com/brajesh31-dev/stencilkit-ui/tree/main/broadcast-slate) — Select Preview, Air, or Cut. A moving paper register and offset ink exchange beneath a roller.
