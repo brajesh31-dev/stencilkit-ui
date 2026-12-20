@@ -70,7 +70,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright-core install --with-deps ${{ matrix.engine }}
-      - name: Check 19 narrow, reduced-motion demos and gallery keyboard actions
+      - name: Check 22 narrow, reduced-motion demos and gallery keyboard actions
         run: |
           set -euo pipefail
           python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/stencilkit-portability.log 2>&1 &
